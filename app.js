@@ -295,7 +295,11 @@ const TOOLS = [
     description: 'READ THIS FIRST. Returns the drawing guide (workflow, rules, allowed SVG subset) for this canvas.',
     readOnly: true,
     inputSchema: { type: 'object', properties: {} },
-    run: async () => ({ guide: await (await fetch('skill.md')).text() }),
+    run: async () => {
+      const res = await fetch('skill.md');
+      if (!res.ok) throw new Error(`The guide (skill.md) could not be loaded: HTTP ${res.status}.`);
+      return { guide: await res.text() };
+    },
   },
   {
     name: 'gg_new_canvas',
