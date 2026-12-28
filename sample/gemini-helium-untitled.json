@@ -1,0 +1,87 @@
+{
+  "format": "generative-graphics/1",
+  "title": "untitled",
+  "width": 800,
+  "height": 600,
+  "background": "#ffffff",
+  "author": "",
+  "notes": "",
+  "parts": [],
+  "layers": [
+    {
+      "id": "bg_classroom",
+      "svg": "<defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#ffd1b3\"/><stop offset=\"60%\" stop-color=\"#fff1cc\"/><stop offset=\"100%\" stop-color=\"#ffe0d6\"/></linearGradient><linearGradient id=\"wall\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#f7e7d3\"/><stop offset=\"100%\" stop-color=\"#dfc8b0\"/></linearGradient></defs><rect width=\"800\" height=\"600\" fill=\"url(#sky)\"/><rect x=\"480\" y=\"0\" width=\"320\" height=\"600\" fill=\"url(#wall)\"/><rect x=\"0\" y=\"0\" width=\"480\" height=\"420\" fill=\"none\" stroke=\"#c8b5a0\" stroke-width=\"16\"/><line x1=\"240\" y1=\"0\" x2=\"240\" y2=\"420\" stroke=\"#c8b5a0\" stroke-width=\"10\"/><line x1=\"0\" y1=\"210\" x2=\"480\" y2=\"210\" stroke=\"#c8b5a0\" stroke-width=\"10\"/><rect x=\"0\" y=\"420\" width=\"800\" height=\"180\" fill=\"#c8a07a\"/><g fill=\"#ffb7c5\" opacity=\"0.85\"><circle cx=\"90\" cy=\"110\" r=\"42\"/><circle cx=\"145\" cy=\"85\" r=\"36\"/><circle cx=\"55\" cy=\"150\" r=\"34\"/><circle cx=\"180\" cy=\"130\" r=\"28\"/><circle cx=\"115\" cy=\"160\" r=\"32\"/></g><path d=\"M-10,190 Q80,140 165,95\" stroke=\"#7a5446\" stroke-width=\"8\" fill=\"none\"/>"
+    },
+    {
+      "id": "hair_back",
+      "svg": "<path d=\"M305,190 C260,260 235,380 250,510 C285,480 305,430 320,390 L490,390 C505,440 530,490 555,515 C565,390 540,260 495,190 Z\" fill=\"#6b3d2e\" stroke=\"#3b2016\" stroke-width=\"3\"/><path d=\"M460,185 C495,165 545,175 565,205 C530,215 495,215 470,220 Z\" fill=\"#d63842\" stroke=\"#5a161b\" stroke-width=\"3\"/><path d=\"M465,195 C495,210 535,235 550,275 C515,260 485,235 460,220 Z\" fill=\"#b82a33\" stroke=\"#5a161b\" stroke-width=\"2.5\"/>"
+    },
+    {
+      "id": "body_uniform",
+      "svg": "<path d=\"M372,330 L428,330 L432,395 L368,395 Z\" fill=\"#ffe6d4\" stroke=\"#3b2016\" stroke-width=\"2.5\"/><path d=\"M368,365 Q400,382 432,365 L428,395 L372,395 Z\" fill=\"#f0c4a8\" opacity=\"0.6\"/><path d=\"M285,435 C305,395 340,375 370,372 L430,372 C460,375 495,395 515,435 L540,600 L260,600 Z\" fill=\"#fff6e3\" stroke=\"#3b2016\" stroke-width=\"3\"/><path d=\"M322,380 L400,485 L478,380 L505,402 L400,525 L295,402 Z\" fill=\"#23304c\" stroke=\"#151c2e\" stroke-width=\"3\"/><path d=\"M335,385 L400,470 L465,385\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"/><path d=\"M320,392 L400,492 L480,392\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\"/><path d=\"M382,482 L418,482 L426,515 L400,502 L374,515 Z\" fill=\"#d63842\" stroke=\"#5a161b\" stroke-width=\"2.5\"/><path d=\"M388,498 L360,575 L385,565 L400,505 Z\" fill=\"#b82a33\" stroke=\"#5a161b\" stroke-width=\"2.5\"/><path d=\"M412,498 L440,575 L415,565 L400,505 Z\" fill=\"#b82a33\" stroke=\"#5a161b\" stroke-width=\"2.5\"/><ellipse cx=\"400\" cy=\"488\" rx=\"14\" ry=\"11\" fill=\"#e0434d\" stroke=\"#5a161b\" stroke-width=\"2.5\"/>"
+    },
+    {
+      "id": "face_skin",
+      "svg": "<path d=\"M312,215 C312,155 488,155 488,215 C488,295 452,348 400,362 C348,348 312,295 312,215 Z\" fill=\"#ffecdc\" stroke=\"#3b2016\" stroke-width=\"3\"/><ellipse cx=\"335\" cy=\"296\" rx=\"18\" ry=\"9\" fill=\"#ffb3ba\" opacity=\"0.65\"/><ellipse cx=\"465\" cy=\"296\" rx=\"18\" ry=\"9\" fill=\"#ffb3ba\" opacity=\"0.65\"/><path d=\"M398,288 L402,293 L398,295\" fill=\"none\" stroke=\"#b87c64\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M380,322 Q400,336 420,322\" fill=\"none\" stroke=\"#9c4a3e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "id": "eyes_90s",
+      "svg": "<g id=\"left_eye\"><path d=\"M326,256 Q350,236 374,254\" fill=\"none\" stroke=\"#2b1610\" stroke-width=\"6\" stroke-linecap=\"round\"/><ellipse cx=\"352\" cy=\"270\" rx=\"19\" ry=\"24\" fill=\"#4a2818\" stroke=\"#2b1610\" stroke-width=\"2.5\"/><ellipse cx=\"352\" cy=\"274\" rx=\"15\" ry=\"18\" fill=\"#9e5c2b\"/><ellipse cx=\"352\" cy=\"276\" rx=\"9\" ry=\"11\" fill=\"#23120a\"/><ellipse cx=\"343\" cy=\"258\" rx=\"7\" ry=\"8\" fill=\"#ffffff\"/><circle cx=\"361\" cy=\"282\" r=\"4\" fill=\"#ffffff\" opacity=\"0.9\"/><path d=\"M330,224 Q352,215 374,226\" fill=\"none\" stroke=\"#4f2c1f\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g id=\"right_eye\"><path d=\"M474,256 Q450,236 426,254\" fill=\"none\" stroke=\"#2b1610\" stroke-width=\"6\" stroke-linecap=\"round\"/><ellipse cx=\"448\" cy=\"270\" rx=\"19\" ry=\"24\" fill=\"#4a2818\" stroke=\"#2b1610\" stroke-width=\"2.5\"/><ellipse cx=\"448\" cy=\"274\" rx=\"15\" ry=\"18\" fill=\"#9e5c2b\"/><ellipse cx=\"448\" cy=\"276\" rx=\"9\" ry=\"11\" fill=\"#23120a\"/><ellipse cx=\"439\" cy=\"258\" rx=\"7\" ry=\"8\" fill=\"#ffffff\"/><circle cx=\"457\" cy=\"282\" r=\"4\" fill=\"#ffffff\" opacity=\"0.9\"/><path d=\"M470,224 Q448,215 426,226\" fill=\"none\" stroke=\"#4f2c1f\" stroke-width=\"3\" stroke-linecap=\"round\"/></g>"
+    },
+    {
+      "id": "hair_front",
+      "svg": "<path d=\"M292,225 C288,130 345,95 400,95 C455,95 512,130 508,225 C520,280 518,340 492,385 C488,330 486,265 470,215 C455,235 445,245 435,245 C425,215 415,195 402,190 C392,225 382,248 368,252 C358,225 348,205 335,198 C322,228 312,265 308,385 C282,340 280,280 292,225 Z\" fill=\"#8c523b\" stroke=\"#3b2016\" stroke-width=\"3\"/><path d=\"M318,175 Q355,148 400,148 Q445,148 482,175\" fill=\"none\" stroke=\"#e6b89c\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M310,185 Q348,160 398,160 Q448,160 490,185\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"0.65\"/>"
+    }
+  ],
+  "history": [
+    {
+      "t": "2026-12-28T17:47:26.262Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "bg_classroom",
+        "svg": "<defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#ffd1b3\"/><stop offset=\"60%\" stop-color=\"#fff1cc\"/><stop offset=\"100%\" stop-color=\"#ffe0d6\"/></linearGradient><linearGradient id=\"wall\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#f7e7d3\"/><stop offset=\"100%\" stop-color=\"#dfc8b0\"/></linearGradient></defs><rect width=\"800\" height=\"600\" fill=\"url(#sky)\"/><rect x=\"480\" y=\"0\" width=\"320\" height=\"600\" fill=\"url(#wall)\"/><rect x=\"0\" y=\"0\" width=\"480\" height=\"420\" fill=\"none\" stroke=\"#c8b5a0\" stroke-width=\"16\"/><line x1=\"240\" y1=\"0\" x2=\"240\" y2=\"420\" stroke=\"#c8b5a0\" stroke-width=\"10\"/><line x1=\"0\" y1=\"210\" x2=\"480\" y2=\"210\" stroke=\"#c8b5a0\" stroke-width=\"10\"/><rect x=\"0\" y=\"420\" width=\"800\" height=\"180\" fill=\"#c8a07a\"/><g fill=\"#ffb7c5\" opacity=\"0.85\"><circle cx=\"90\" cy=\"110\" r=\"42\"/><circle cx=\"145\" cy=\"85\" r=\"36\"/><circle cx=\"55\" cy=\"150\" r=\"34\"/><circle cx=\"180\" cy=\"130\" r=\"28\"/><circle cx=\"115\" cy=\"160\" r=\"32\"/></g><path d=\"M-10,190 Q80,140 165,95\" stroke=\"#7a5446\" stroke-width=\"8\" fill=\"none\"/>"
+      }
+    },
+    {
+      "t": "2026-12-28T17:47:26.269Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "hair_back",
+        "svg": "<path d=\"M305,190 C260,260 235,380 250,510 C285,480 305,430 320,390 L490,390 C505,440 530,490 555,515 C565,390 540,260 495,190 Z\" fill=\"#6b3d2e\" stroke=\"#3b2016\" stroke-width=\"3\"/><path d=\"M460,185 C495,165 545,175 565,205 C530,215 495,215 470,220 Z\" fill=\"#d63842\" stroke=\"#5a161b\" stroke-width=\"3\"/><path d=\"M465,195 C495,210 535,235 550,275 C515,260 485,235 460,220 Z\" fill=\"#b82a33\" stroke=\"#5a161b\" stroke-width=\"2.5\"/>"
+      }
+    },
+    {
+      "t": "2026-12-28T17:47:26.275Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "body_uniform",
+        "svg": "<path d=\"M372,330 L428,330 L432,395 L368,395 Z\" fill=\"#ffe6d4\" stroke=\"#3b2016\" stroke-width=\"2.5\"/><path d=\"M368,365 Q400,382 432,365 L428,395 L372,395 Z\" fill=\"#f0c4a8\" opacity=\"0.6\"/><path d=\"M285,435 C305,395 340,375 370,372 L430,372 C460,375 495,395 515,435 L540,600 L260,600 Z\" fill=\"#fff6e3\" stroke=\"#3b2016\" stroke-width=\"3\"/><path d=\"M322,380 L400,485 L478,380 L505,402 L400,525 L295,402 Z\" fill=\"#23304c\" stroke=\"#151c2e\" stroke-width=\"3\"/><path d=\"M335,385 L400,470 L465,385\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"/><path d=\"M320,392 L400,492 L480,392\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\"/><path d=\"M382,482 L418,482 L426,515 L400,502 L374,515 Z\" fill=\"#d63842\" stroke=\"#5a161b\" stroke-width=\"2.5\"/><path d=\"M388,498 L360,575 L385,565 L400,505 Z\" fill=\"#b82a33\" stroke=\"#5a161b\" stroke-width=\"2.5\"/><path d=\"M412,498 L440,575 L415,565 L400,505 Z\" fill=\"#b82a33\" stroke=\"#5a161b\" stroke-width=\"2.5\"/><ellipse cx=\"400\" cy=\"488\" rx=\"14\" ry=\"11\" fill=\"#e0434d\" stroke=\"#5a161b\" stroke-width=\"2.5\"/>"
+      }
+    },
+    {
+      "t": "2026-12-28T17:47:26.277Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "face_skin",
+        "svg": "<path d=\"M312,215 C312,155 488,155 488,215 C488,295 452,348 400,362 C348,348 312,295 312,215 Z\" fill=\"#ffecdc\" stroke=\"#3b2016\" stroke-width=\"3\"/><ellipse cx=\"335\" cy=\"296\" rx=\"18\" ry=\"9\" fill=\"#ffb3ba\" opacity=\"0.65\"/><ellipse cx=\"465\" cy=\"296\" rx=\"18\" ry=\"9\" fill=\"#ffb3ba\" opacity=\"0.65\"/><path d=\"M398,288 L402,293 L398,295\" fill=\"none\" stroke=\"#b87c64\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M380,322 Q400,336 420,322\" fill=\"none\" stroke=\"#9c4a3e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>"
+      }
+    },
+    {
+      "t": "2026-12-28T17:47:26.279Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "eyes_90s",
+        "svg": "<g id=\"left_eye\"><path d=\"M326,256 Q350,236 374,254\" fill=\"none\" stroke=\"#2b1610\" stroke-width=\"6\" stroke-linecap=\"round\"/><ellipse cx=\"352\" cy=\"270\" rx=\"19\" ry=\"24\" fill=\"#4a2818\" stroke=\"#2b1610\" stroke-width=\"2.5\"/><ellipse cx=\"352\" cy=\"274\" rx=\"15\" ry=\"18\" fill=\"#9e5c2b\"/><ellipse cx=\"352\" cy=\"276\" rx=\"9\" ry=\"11\" fill=\"#23120a\"/><ellipse cx=\"343\" cy=\"258\" rx=\"7\" ry=\"8\" fill=\"#ffffff\"/><circle cx=\"361\" cy=\"282\" r=\"4\" fill=\"#ffffff\" opacity=\"0.9\"/><path d=\"M330,224 Q352,215 374,226\" fill=\"none\" stroke=\"#4f2c1f\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g id=\"right_eye\"><path d=\"M474,256 Q450,236 426,254\" fill=\"none\" stroke=\"#2b1610\" stroke-width=\"6\" stroke-linecap=\"round\"/><ellipse cx=\"448\" cy=\"270\" rx=\"19\" ry=\"24\" fill=\"#4a2818\" stroke=\"#2b1610\" stroke-width=\"2.5\"/><ellipse cx=\"448\" cy=\"274\" rx=\"15\" ry=\"18\" fill=\"#9e5c2b\"/><ellipse cx=\"448\" cy=\"276\" rx=\"9\" ry=\"11\" fill=\"#23120a\"/><ellipse cx=\"439\" cy=\"258\" rx=\"7\" ry=\"8\" fill=\"#ffffff\"/><circle cx=\"457\" cy=\"282\" r=\"4\" fill=\"#ffffff\" opacity=\"0.9\"/><path d=\"M470,224 Q448,215 426,226\" fill=\"none\" stroke=\"#4f2c1f\" stroke-width=\"3\" stroke-linecap=\"round\"/></g>"
+      }
+    },
+    {
+      "t": "2026-12-28T17:47:26.280Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "hair_front",
+        "svg": "<path d=\"M292,225 C288,130 345,95 400,95 C455,95 512,130 508,225 C520,280 518,340 492,385 C488,330 486,265 470,215 C455,235 445,245 435,245 C425,215 415,195 402,190 C392,225 382,248 368,252 C358,225 348,205 335,198 C322,228 312,265 308,385 C282,340 280,280 292,225 Z\" fill=\"#8c523b\" stroke=\"#3b2016\" stroke-width=\"3\"/><path d=\"M318,175 Q355,148 400,148 Q445,148 482,175\" fill=\"none\" stroke=\"#e6b89c\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M310,185 Q348,160 398,160 Q448,160 490,185\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"0.65\"/>"
+      }
+    }
+  ],
+  "historyTruncated": false
+}
