@@ -13,3 +13,8 @@
 トークン消費量はそこまで掛からないと思います…たぶん。
 
 
+---
+
+|Sample Image|LLM|
+|---|---|
+|![Fox-in-the-autumn-wood](sample/Fox-in-the-autumn-wood.png)|Claude Fable 5.1|
