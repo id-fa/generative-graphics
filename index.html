@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- 多層防御: サニタイザを抜けられてもインラインスクリプトと外部読み込みを止める -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>generative-graphics — LLM のための描画キャンバス</title>
+<meta name="description" content="A canvas for AI agents to draw with SVG primitives, named parts and visual feedback. Agents: read skill.md (or call gg_about) first.">
+<link rel="help" href="skill.md" type="text/markdown">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>generative-graphics</h1>
+  <input id="title" aria-label="タイトル" spellcheck="false">
+  <span id="meta"></span>
+  <span class="spacer"></span>
+  <a href="skill.md" target="_blank">skill.md</a>
+  <span id="webmcp" class="badge">WebMCP: 確認中…</span>
+</header>
+
+<main>
+  <section id="stage" aria-label="キャンバス">
+    <div id="canvas"></div>
+  </section>
+
+  <aside>
+    <div class="row">
+      <button id="dl-svg">SVG</button>
+      <button id="dl-png">PNG</button>
+      <button id="dl-json" title="パーツ・レイヤー・操作ログを含む作品データ">JSON</button>
+      <label class="btn">開く<input id="open" type="file" accept=".json,application/json" hidden></label>
+      <button id="share" title="画像を共有シートに渡す。使えない環境ではクリップボードにコピー">共有</button>
+      <button id="share-x" title="画像をクリップボードにコピーして、X の投稿画面を開く">X に投稿</button>
+      <button id="clear" class="ghost">新規</button>
+    </div>
+    <p id="share-status" aria-live="polite"></p>
+    <label class="check"><input id="grid" type="checkbox"> 座標グリッド（書き出しには含まれません）</label>
+
+    <p id="save-warn" hidden>自動保存に失敗しました（ブラウザの保存容量超過）。リロードすると消えるので、JSON をダウンロードしてください。</p>
+
+    <div id="warn-box" hidden>
+      <h2>警告</h2>
+      <ul id="warnings"></ul>
+    </div>
+
+    <h2>レイヤー <small>手前 → 奥 · bbox x, y, w, h</small></h2>
+    <ul id="layers" class="list"></ul>
+    <p id="layers-empty" class="empty">まだレイヤーがありません。エージェントに <code>skill.md</code> を読ませて描かせてください。</p>
+
+    <h2>パーツ</h2>
+    <ul id="parts" class="list"></ul>
+    <p id="parts-empty" class="empty">なし</p>
+
+    <h2>手動入力</h2>
+    <textarea id="manual" spellcheck="false" placeholder='ツール呼び出しの JSON（単体または配列）か、SVG 全体を貼り付け
+
+[{"tool":"gg_set_layer","args":{"id":"sun","svg":"<circle cx=\"400\" cy=\"300\" r=\"80\" fill=\"#f5a524\"/>"}}]'></textarea>
+    <div class="row">
+      <button id="run">実行</button>
+      <span id="manual-status"></span>
+    </div>
+
+    <h2>ログ</h2>
+    <ul id="log"></ul>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
