@@ -10,6 +10,13 @@ complex objects are defined once as **parts** and placed with `<use>`. After
 each stage you **look at the rendered result** and fix what is off. Pixel-level
 output and turtle-style relative drawing are deliberately not offered.
 
+## Where the canvas is
+
+The canvas is a web page. If it is not open yet, open the public instance at
+<https://id-fa.github.io/generative-graphics/> in a browser you control. If the
+human gave you another URL (a local copy, for example) or the page is already
+open, use that one instead.
+
 ## How to call the tools
 
 All three routes run the same tools with the same arguments and results.
