@@ -382,11 +382,23 @@ const TOOLS = [
   },
   {
     name: 'gg_get_scene',
-    description: 'Inspect the current drawing: canvas size, layers (back to front) and parts with measured bounding boxes [x, y, width, height], plus warnings. Set include_svg to also get the full SVG source.',
+    description: 'Inspect the current drawing: canvas size, layers (back to front) and parts with measured bounding boxes [x, y, width, height], plus warnings. Set include_svg to also get the full SVG source. Set include_json to also get the project data: save that object as a .json file to keep the drawing when no human is there to download it.',
     readOnly: true,
     untrusted: true, // 返す SVG には他者（読み込んだ JSON など）が書いた文字列が含まれうる
-    inputSchema: { type: 'object', properties: { include_svg: { type: 'boolean', description: 'Also return the complete SVG document.' } } },
-    run: ({ include_svg = false }) => ({ title: state.title, ...lastDiag, ...(include_svg ? { svg: buildSvg() } : {}) }),
+    inputSchema: {
+      type: 'object',
+      properties: {
+        include_svg: { type: 'boolean', description: 'Also return the complete SVG document.' },
+        include_json: { type: 'boolean', description: 'Also return the project data as `json`, the same content as the page\'s JSON download (large; default false).' },
+      },
+    },
+    // json は「JSON」ボタンの保存内容と同じ。呼び出し側が書き換えても state に届かないよう複製を返す
+    run: ({ include_svg = false, include_json = false }) => ({
+      title: state.title,
+      ...lastDiag,
+      ...(include_svg ? { svg: buildSvg() } : {}),
+      ...(include_json ? { json: structuredClone(state) } : {}),
+    }),
   },
   {
     name: 'gg_render',
@@ -410,7 +422,7 @@ const TOOLS = [
   },
   {
     name: 'gg_finish',
-    description: 'Mark the drawing as finished: record title / author / notes for the exported data and hide the grid. The human then downloads SVG, PNG and JSON from the page.',
+    description: 'Mark the drawing as finished: record title / author / notes for the exported data and hide the grid. A human then downloads SVG, PNG and JSON from the page. If no human is there (headless run), fetch the files yourself with gg_get_scene {include_svg, include_json} and save them.',
     inputSchema: {
       type: 'object',
       properties: {

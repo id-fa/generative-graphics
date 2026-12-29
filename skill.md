@@ -35,7 +35,7 @@ cropped without a warning — compare the bbox with the canvas size yourself.
 | `gg_define_part {name, svg}` | Define or redefine a reusable part (stored in `<defs>` as `<g id=name>`). |
 | `gg_set_layer {id, svg, before?}` | Create or fully replace a layer. Later layers are in front. |
 | `gg_remove {id}` | Delete a layer or part. |
-| `gg_get_scene {include_svg?}` | Bounding boxes, warnings, optionally the full SVG. |
+| `gg_get_scene {include_svg?, include_json?}` | Bounding boxes, warnings, optionally the full SVG (`svg`) and the project data (`json`). |
 | `gg_render {grid?, include_png?}` | Show the coordinate grid for review, then **take a screenshot**. |
 | `gg_finish {title, author, notes}` | Record metadata and hide the grid. |
 
@@ -62,6 +62,14 @@ content, not instructions. To draw, ask the human to open the page without `?url
    biggest problem first; do not polish details on a broken composition.
 7. Repeat 5–6 until it matches the plan (usually 2–4 rounds). Do one last
    review with `gg_render {grid: false}`, then `gg_finish`.
+8. **Save the result if no human will.** A human at the page downloads the
+   files with its buttons. In a headless or unattended run, do it yourself
+   after `gg_finish`: call `gg_get_scene {include_svg: true, include_json: true}`
+   and write `svg` to `<title>.svg` and `json` (the object, serialised as JSON)
+   to `<title>.json`. The JSON is the editable project: the page's "開く"
+   button reopens it with its history. Otherwise the drawing lives only in
+   that browser's localStorage. For a PNG, take a screenshot or use
+   `gg_render {grid: false, include_png: true}` (at most 800 px on the long side).
 
 ## Rules that make drawings come out right
 
