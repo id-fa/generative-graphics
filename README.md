@@ -33,3 +33,6 @@ URL の末尾に `?url=` を付けると、このサイトに置いてある作�
 |![マウンドの背中](sample/Behind-the-mound.png)|Claude Fable 5.2|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2FBehind-the-mound.json)|
 
 
+## 関連
+
+ - [LLMがお絵描き - ふぁメモ](https://fa.hatenadiary.jp/entry/20261229/1798515959)
