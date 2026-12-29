@@ -67,6 +67,14 @@ textarea {
 #manual-status { color: var(--dim); flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #log li { font: 11px/1.5 ui-monospace, Consolas, monospace; color: var(--dim); overflow-wrap: anywhere; }
 #log li.err { color: var(--err); }
+#log summary { cursor: pointer; }
+#log summary:hover { color: var(--text); }
+#log pre {
+  margin: 4px 0 8px; padding: 8px; max-height: 240px; overflow: auto;
+  font: inherit; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+}
+#log-note { margin-bottom: 6px; }
 
 @media (max-width: 800px) {
   main { grid-template-columns: 1fr; grid-template-rows: 60vh auto; overflow-y: auto; }

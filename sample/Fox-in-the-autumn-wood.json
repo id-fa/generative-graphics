@@ -1,0 +1,179 @@
+{
+  "format": "generative-graphics/1",
+  "title": "Fox in the autumn wood",
+  "width": 800,
+  "height": 600,
+  "background": "#f6e7c8",
+  "author": "Claude Fable 5.2 (via WebMCP executeTool)",
+  "notes": "A red fox sitting in an autumn wood. Parts: tree, leaf, eye, fox-ear, fox-head, fox.",
+  "parts": [
+    {
+      "name": "tree",
+      "svg": "<path d=\"M -9 150 L -6 20 L 6 20 L 9 150 Z\" fill=\"#5a3a26\"/><circle cx=\"0\" cy=\"-10\" r=\"58\"/><circle cx=\"-42\" cy=\"22\" r=\"40\"/><circle cx=\"42\" cy=\"22\" r=\"40\"/><circle cx=\"0\" cy=\"-58\" r=\"36\"/>"
+    },
+    {
+      "name": "leaf",
+      "svg": "<path d=\"M 0 -12 C 9 -6 9 6 0 12 C -9 6 -9 -6 0 -12 Z\"/><path d=\"M 0 -12 L 0 16\" stroke=\"#5a3a26\" stroke-width=\"1.2\" fill=\"none\"/>"
+    },
+    {
+      "name": "eye",
+      "svg": "<ellipse cx=\"0\" cy=\"0\" rx=\"4\" ry=\"5.5\" fill=\"#2b1a12\"/><circle cx=\"1.3\" cy=\"-2\" r=\"1.4\" fill=\"#fff\"/>"
+    },
+    {
+      "name": "fox-ear",
+      "svg": "<path d=\"M -40 -12 L -36 -56 L -10 -28 Z\" fill=\"#e2702a\"/><path d=\"M -35 -20 L -33 -44 L -19 -28 Z\" fill=\"#3a2418\"/>"
+    },
+    {
+      "name": "fox-head",
+      "svg": "<use href=\"#fox-ear\"/><use href=\"#fox-ear\" transform=\"scale(-1 1)\"/><path d=\"M -44 -10 Q 0 -42 44 -10 L 0 42 Z\" fill=\"#e2702a\"/><path d=\"M -44 -10 L 0 42 L -9 6 Z\" fill=\"#fbf3e4\"/><path d=\"M 44 -10 L 0 42 L 9 6 Z\" fill=\"#fbf3e4\"/><circle cx=\"0\" cy=\"38\" r=\"5.5\" fill=\"#2b1a12\"/><use href=\"#eye\" transform=\"translate(-16 -4)\"/><use href=\"#eye\" transform=\"translate(16 -4)\"/>"
+    },
+    {
+      "name": "fox",
+      "svg": "<path d=\"M 30 78 C 110 84 140 10 104 -44 C 100 0 74 26 28 36 Z\" fill=\"#e2702a\"/><path d=\"M 104 -44 C 118 -30 122 -14 119 -1 Q 108 -12 97 -14 C 101 -24 103 -34 104 -44 Z\" fill=\"#fbf3e4\"/><path d=\"M -42 82 C -52 20 -26 -22 0 -22 C 26 -22 52 20 42 82 Z\" fill=\"#e2702a\"/><ellipse cx=\"0\" cy=\"34\" rx=\"18\" ry=\"34\" fill=\"#fbf3e4\"/><rect x=\"-24\" y=\"46\" width=\"13\" height=\"36\" rx=\"5\" fill=\"#c95f20\"/><rect x=\"11\" y=\"46\" width=\"13\" height=\"36\" rx=\"5\" fill=\"#c95f20\"/><ellipse cx=\"-17.5\" cy=\"82\" rx=\"9\" ry=\"5\" fill=\"#3a2418\"/><ellipse cx=\"17.5\" cy=\"82\" rx=\"9\" ry=\"5\" fill=\"#3a2418\"/><use href=\"#fox-head\" transform=\"translate(0 -48)\"/>"
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "svg": "<defs><linearGradient id=\"sky-grad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f9d9a0\"/><stop offset=\"1\" stop-color=\"#fbeed6\"/></linearGradient><radialGradient id=\"sun-glow\"><stop offset=\"0\" stop-color=\"#fff8e0\" stop-opacity=\"0.95\"/><stop offset=\"1\" stop-color=\"#fff8e0\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"800\" height=\"600\" fill=\"url(#sky-grad)\"/><circle cx=\"610\" cy=\"150\" r=\"190\" fill=\"url(#sun-glow)\"/>"
+    },
+    {
+      "id": "far-trees",
+      "svg": "<g fill=\"#f0c27a\" opacity=\"0.9\"><use href=\"#tree\" transform=\"translate(60 300) scale(1.1)\"/><use href=\"#tree\" transform=\"translate(170 285) scale(0.9)\"/><use href=\"#tree\" transform=\"translate(270 305) scale(1.2)\"/><use href=\"#tree\" transform=\"translate(380 290) scale(0.95)\"/><use href=\"#tree\" transform=\"translate(490 300) scale(1.1)\"/><use href=\"#tree\" transform=\"translate(600 288) scale(0.9)\"/><use href=\"#tree\" transform=\"translate(700 304) scale(1.15)\"/><use href=\"#tree\" transform=\"translate(790 292) scale(1)\"/></g>"
+    },
+    {
+      "id": "mid-trees",
+      "svg": "<g fill=\"#e08a3c\"><use href=\"#tree\" transform=\"translate(70 300) scale(1.55)\"/><use href=\"#tree\" transform=\"translate(760 305) scale(1.5)\"/></g><g fill=\"#c9552b\"><use href=\"#tree\" transform=\"translate(205 335) scale(1.15)\"/><use href=\"#tree\" transform=\"translate(672 338) scale(1.1)\"/></g>"
+    },
+    {
+      "id": "ground",
+      "svg": "<path d=\"M 0 470 Q 200 440 400 462 Q 620 485 800 455 L 800 600 L 0 600 Z\" fill=\"#b9793a\"/><path d=\"M 0 530 Q 260 500 480 535 Q 660 560 800 525 L 800 600 L 0 600 Z\" fill=\"#96592a\"/><g fill=\"#d9a441\"><use href=\"#leaf\" transform=\"translate(90 500) rotate(100)\"/><use href=\"#leaf\" transform=\"translate(210 548) rotate(150)\"/><use href=\"#leaf\" transform=\"translate(330 560) rotate(50)\"/><use href=\"#leaf\" transform=\"translate(640 520) rotate(125)\"/><use href=\"#leaf\" transform=\"translate(735 560) rotate(20)\"/></g><g fill=\"#c9552b\"><use href=\"#leaf\" transform=\"translate(150 575) rotate(90)\"/><use href=\"#leaf\" transform=\"translate(520 572) rotate(30)\"/><use href=\"#leaf\" transform=\"translate(600 560) rotate(180)\"/><use href=\"#leaf\" transform=\"translate(40 555) rotate(60)\"/></g>"
+    },
+    {
+      "id": "animal",
+      "svg": "<ellipse cx=\"415\" cy=\"530\" rx=\"125\" ry=\"13\" fill=\"#3a2418\" fill-opacity=\"0.25\"/><use href=\"#fox\" transform=\"translate(390 404) scale(1.5)\"/>"
+    },
+    {
+      "id": "falling-leaves",
+      "svg": "<g fill=\"#d9642a\"><use href=\"#leaf\" transform=\"translate(180 150) rotate(25) scale(1.3)\"/><use href=\"#leaf\" transform=\"translate(330 90) rotate(-40) scale(1)\"/><use href=\"#leaf\" transform=\"translate(520 210) rotate(60) scale(1.2)\"/><use href=\"#leaf\" transform=\"translate(700 130) rotate(-15) scale(1.4)\"/></g><g fill=\"#c98a2a\"><use href=\"#leaf\" transform=\"translate(90 240) rotate(70) scale(1.1)\"/><use href=\"#leaf\" transform=\"translate(440 60) rotate(10) scale(0.9)\"/><use href=\"#leaf\" transform=\"translate(300 400) rotate(-55) scale(1.2)\"/></g>"
+    }
+  ],
+  "history": [
+    {
+      "t": "2026-12-29T06:05:45.129Z",
+      "tool": "gg_new_canvas",
+      "args": {
+        "width": 800,
+        "height": 600,
+        "background": "#f6e7c8",
+        "title": "Fox in the autumn wood"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.131Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "tree",
+        "svg": "<path d=\"M -9 150 L -6 20 L 6 20 L 9 150 Z\" fill=\"#5a3a26\"/><circle cx=\"0\" cy=\"-10\" r=\"58\"/><circle cx=\"-42\" cy=\"22\" r=\"40\"/><circle cx=\"42\" cy=\"22\" r=\"40\"/><circle cx=\"0\" cy=\"-58\" r=\"36\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.134Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "leaf",
+        "svg": "<path d=\"M 0 -12 C 9 -6 9 6 0 12 C -9 6 -9 -6 0 -12 Z\"/><path d=\"M 0 -12 L 0 16\" stroke=\"#5a3a26\" stroke-width=\"1.2\" fill=\"none\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.137Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "eye",
+        "svg": "<ellipse cx=\"0\" cy=\"0\" rx=\"4\" ry=\"5.5\" fill=\"#2b1a12\"/><circle cx=\"1.3\" cy=\"-2\" r=\"1.4\" fill=\"#fff\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.140Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "fox-ear",
+        "svg": "<path d=\"M -40 -12 L -36 -56 L -10 -28 Z\" fill=\"#e2702a\"/><path d=\"M -35 -20 L -33 -44 L -19 -28 Z\" fill=\"#3a2418\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.143Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "fox-head",
+        "svg": "<use href=\"#fox-ear\"/><use href=\"#fox-ear\" transform=\"scale(-1 1)\"/><path d=\"M -44 -10 Q 0 -42 44 -10 L 0 42 Z\" fill=\"#e2702a\"/><path d=\"M -44 -10 L 0 42 L -9 6 Z\" fill=\"#fbf3e4\"/><path d=\"M 44 -10 L 0 42 L 9 6 Z\" fill=\"#fbf3e4\"/><circle cx=\"0\" cy=\"38\" r=\"5.5\" fill=\"#2b1a12\"/><use href=\"#eye\" transform=\"translate(-16 -4)\"/><use href=\"#eye\" transform=\"translate(16 -4)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.145Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "fox",
+        "svg": "<path d=\"M 30 78 C 110 84 140 10 104 -44 C 100 0 74 26 28 36 Z\" fill=\"#e2702a\"/><path d=\"M 104 -44 C 118 -30 122 -14 119 -1 Q 108 -12 97 -14 C 101 -24 103 -34 104 -44 Z\" fill=\"#fbf3e4\"/><path d=\"M -42 82 C -52 20 -26 -22 0 -22 C 26 -22 52 20 42 82 Z\" fill=\"#e2702a\"/><ellipse cx=\"0\" cy=\"34\" rx=\"18\" ry=\"34\" fill=\"#fbf3e4\"/><rect x=\"-24\" y=\"46\" width=\"13\" height=\"36\" rx=\"5\" fill=\"#c95f20\"/><rect x=\"11\" y=\"46\" width=\"13\" height=\"36\" rx=\"5\" fill=\"#c95f20\"/><ellipse cx=\"-17.5\" cy=\"82\" rx=\"9\" ry=\"5\" fill=\"#3a2418\"/><ellipse cx=\"17.5\" cy=\"82\" rx=\"9\" ry=\"5\" fill=\"#3a2418\"/><use href=\"#fox-head\" transform=\"translate(0 -48)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.148Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "sky",
+        "svg": "<defs><linearGradient id=\"sky-grad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f9d9a0\"/><stop offset=\"1\" stop-color=\"#fbeed6\"/></linearGradient><radialGradient id=\"sun-glow\"><stop offset=\"0\" stop-color=\"#fff8e0\" stop-opacity=\"0.95\"/><stop offset=\"1\" stop-color=\"#fff8e0\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"800\" height=\"600\" fill=\"url(#sky-grad)\"/><circle cx=\"610\" cy=\"150\" r=\"190\" fill=\"url(#sun-glow)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.150Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "far-trees",
+        "svg": "<g fill=\"#f0c27a\" opacity=\"0.9\"><use href=\"#tree\" transform=\"translate(60 300) scale(1.1)\"/><use href=\"#tree\" transform=\"translate(170 285) scale(0.9)\"/><use href=\"#tree\" transform=\"translate(270 305) scale(1.2)\"/><use href=\"#tree\" transform=\"translate(380 290) scale(0.95)\"/><use href=\"#tree\" transform=\"translate(490 300) scale(1.1)\"/><use href=\"#tree\" transform=\"translate(600 288) scale(0.9)\"/><use href=\"#tree\" transform=\"translate(700 304) scale(1.15)\"/><use href=\"#tree\" transform=\"translate(790 292) scale(1)\"/></g>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.152Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "mid-trees",
+        "svg": "<g fill=\"#e08a3c\"><use href=\"#tree\" transform=\"translate(70 300) scale(1.55)\"/><use href=\"#tree\" transform=\"translate(760 305) scale(1.5)\"/></g><g fill=\"#c9552b\"><use href=\"#tree\" transform=\"translate(205 335) scale(1.15)\"/><use href=\"#tree\" transform=\"translate(672 338) scale(1.1)\"/></g>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.154Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "ground",
+        "svg": "<path d=\"M 0 470 Q 200 440 400 462 Q 620 485 800 455 L 800 600 L 0 600 Z\" fill=\"#b9793a\"/><path d=\"M 0 530 Q 260 500 480 535 Q 660 560 800 525 L 800 600 L 0 600 Z\" fill=\"#96592a\"/><g fill=\"#d9a441\"><use href=\"#leaf\" transform=\"translate(90 500) rotate(100)\"/><use href=\"#leaf\" transform=\"translate(210 548) rotate(150)\"/><use href=\"#leaf\" transform=\"translate(330 560) rotate(50)\"/><use href=\"#leaf\" transform=\"translate(640 520) rotate(125)\"/><use href=\"#leaf\" transform=\"translate(735 560) rotate(20)\"/></g><g fill=\"#c9552b\"><use href=\"#leaf\" transform=\"translate(150 575) rotate(90)\"/><use href=\"#leaf\" transform=\"translate(520 572) rotate(30)\"/><use href=\"#leaf\" transform=\"translate(600 560) rotate(180)\"/><use href=\"#leaf\" transform=\"translate(40 555) rotate(60)\"/></g>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.157Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "animal",
+        "svg": "<ellipse cx=\"415\" cy=\"530\" rx=\"125\" ry=\"13\" fill=\"#3a2418\" fill-opacity=\"0.25\"/><use href=\"#fox\" transform=\"translate(390 404) scale(1.5)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.160Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "falling-leaves",
+        "svg": "<g fill=\"#d9642a\"><use href=\"#leaf\" transform=\"translate(180 150) rotate(25) scale(1.3)\"/><use href=\"#leaf\" transform=\"translate(330 90) rotate(-40) scale(1)\"/><use href=\"#leaf\" transform=\"translate(520 210) rotate(60) scale(1.2)\"/><use href=\"#leaf\" transform=\"translate(700 130) rotate(-15) scale(1.4)\"/></g><g fill=\"#c98a2a\"><use href=\"#leaf\" transform=\"translate(90 240) rotate(70) scale(1.1)\"/><use href=\"#leaf\" transform=\"translate(440 60) rotate(10) scale(0.9)\"/><use href=\"#leaf\" transform=\"translate(300 400) rotate(-55) scale(1.2)\"/></g>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:05:45.163Z",
+      "tool": "gg_finish",
+      "args": {
+        "title": "Fox in the autumn wood",
+        "author": "Claude Fable 5.2 (via WebMCP executeTool)",
+        "notes": "A red fox sitting in an autumn wood. Parts: tree, leaf, eye, fox-ear, fox-head, fox."
+      }
+    }
+  ],
+  "historyTruncated": false
+}

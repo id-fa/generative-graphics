@@ -473,12 +473,42 @@ async function call(name, args = {}) {
 
 // ---------------------------------------------------------------- UI
 
-function logLine(name, args, ok, msg) {
+const LOG_ARGS_CHARS = 50_000; // ログ1行を開いたときに表示する引数の上限（全文は JSON にある）
+
+/** ログ1行。引数は開いたときに初めて DOM にする（1000 件ぶんを先に作ると重い）。読み込んだログも通るので textContent だけで組む */
+function logItem(when, name, args, ok = true, msg = '') {
   const li = document.createElement('li');
   li.className = ok ? 'ok' : 'err';
-  const target = args.id || args.name || args.title || '';
-  li.textContent = `${new Date().toLocaleTimeString()} ${name}${target ? ` · ${target}` : ''}${ok ? '' : ` — ${msg}`}`;
-  $('#log').prepend(li);
+  const target = String(args.id || args.name || args.title || '').slice(0, 80);
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = `${when} ${name}${target ? ` · ${target}` : ''}${ok ? '' : ` — ${msg}`}`;
+  details.append(summary);
+  details.addEventListener('toggle', () => {
+    if (!details.open || details.childElementCount > 1) return;
+    const text = JSON.stringify(args, null, 2);
+    const pre = document.createElement('pre');
+    pre.textContent = text.length > LOG_ARGS_CHARS ? `${text.slice(0, LOG_ARGS_CHARS)}\n…（残り ${text.length - LOG_ARGS_CHARS} 文字）` : text;
+    details.append(pre);
+  });
+  li.append(details);
+  return li;
+}
+
+function logLine(name, args, ok, msg) {
+  const log = $('#log');
+  log.prepend(logItem(new Date().toLocaleTimeString(), name, args, ok, msg));
+  while (log.childElementCount > LIMITS.historyEntries * 2) log.lastElementChild.remove();
+}
+
+/** 作品を読み込んだとき、保存されていた操作ログをログ欄に並べ直す（新しいものが上） */
+function restoreLog() {
+  const when = (t) => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleString(); };
+  $('#log').replaceChildren(...state.history.map((e) => logItem(when(e.t), e.tool, e.args)).reverse());
+  const note = $('#log-note');
+  note.textContent = `保存されていた操作 ${state.history.length} 件を表示しています。` +
+    (state.historyTruncated ? '上限を超えた古い操作は残っていません。' : '');
+  note.hidden = state.history.length === 0;
 }
 
 function renderPanel() {
@@ -615,6 +645,7 @@ function loadProject(data) {
   state = next;
   trimHistory();
   try { render(); } catch (e) { state = prev; render(); throw e; }
+  restoreLog();
 }
 
 /** 上限つきで本文を読む。Content-Length は信用できないので、受け取りながら数える（展開後のバイト数） */

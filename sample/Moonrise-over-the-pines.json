@@ -1,0 +1,138 @@
+{
+  "format": "generative-graphics/1",
+  "title": "Moonrise over the pines",
+  "width": 800,
+  "height": 600,
+  "background": "#1b2340",
+  "author": "Claude Fable 5.2",
+  "notes": "Smoke test: moonrise over a lake with pines.",
+  "parts": [
+    {
+      "name": "pine",
+      "svg": "<rect x=\"-5\" y=\"30\" width=\"10\" height=\"30\" fill=\"#2a1d14\"/><path d=\"M 0 -60 L 22 -18 L 10 -18 L 30 14 L 14 14 L 36 40 L -36 40 L -14 14 L -30 14 L -10 -18 L -22 -18 Z\" fill=\"#0f2a2a\"/>"
+    },
+    {
+      "name": "star",
+      "svg": "<path d=\"M 0 -6 L 1.5 -1.5 L 6 0 L 1.5 1.5 L 0 6 L -1.5 1.5 L -6 0 L -1.5 -1.5 Z\" fill=\"#fdf6d8\"/>"
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "svg": "<defs><linearGradient id=\"sky-grad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#131a35\"/><stop offset=\"0.6\" stop-color=\"#3a3f73\"/><stop offset=\"1\" stop-color=\"#e58f6b\"/></linearGradient><radialGradient id=\"moon-glow\"><stop offset=\"0\" stop-color=\"#fff3c4\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#fff3c4\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"800\" height=\"600\" fill=\"url(#sky-grad)\"/><circle cx=\"560\" cy=\"170\" r=\"150\" fill=\"url(#moon-glow)\"/><circle cx=\"560\" cy=\"170\" r=\"58\" fill=\"#fff3c4\"/><circle cx=\"540\" cy=\"155\" r=\"10\" fill=\"#e9d9a0\"/><circle cx=\"578\" cy=\"190\" r=\"14\" fill=\"#e9d9a0\"/><circle cx=\"572\" cy=\"148\" r=\"6\" fill=\"#e9d9a0\"/>"
+    },
+    {
+      "id": "stars",
+      "svg": "<use href=\"#star\" transform=\"translate(80 70) scale(1)\"/><use href=\"#star\" transform=\"translate(190 130) scale(0.7)\"/><use href=\"#star\" transform=\"translate(300 60) scale(1.2)\"/><use href=\"#star\" transform=\"translate(410 110) scale(0.6)\"/><use href=\"#star\" transform=\"translate(120 210) scale(0.8)\"/><use href=\"#star\" transform=\"translate(700 60) scale(1)\"/><use href=\"#star\" transform=\"translate(740 230) scale(0.7)\"/><use href=\"#star\" transform=\"translate(250 230) scale(0.6)\"/><use href=\"#star\" transform=\"translate(360 190) scale(0.9)\"/><use href=\"#star\" transform=\"translate(660 300) scale(0.5)\"/><use href=\"#star\" transform=\"translate(40 300) scale(0.6)\"/>"
+    },
+    {
+      "id": "mountains",
+      "svg": "<path d=\"M 0 420 L 120 300 L 210 370 L 330 250 L 450 380 L 560 310 L 690 400 L 800 330 L 800 600 L 0 600 Z\" fill=\"#343b70\"/><path d=\"M 330 250 L 362 282 L 346 276 L 333 292 L 318 277 L 300 280 Z\" fill=\"#c9cfee\" fill-opacity=\"0.8\"/><path d=\"M 120 300 L 140 316 L 124 313 L 108 312 Z\" fill=\"#c9cfee\" fill-opacity=\"0.6\"/>"
+    },
+    {
+      "id": "lake",
+      "svg": "<path d=\"M 0 450 Q 400 420 800 450 L 800 600 L 0 600 Z\" fill=\"#232a55\"/><path d=\"M 520 455 L 600 455 M 500 475 L 620 475 M 530 497 L 590 497 M 510 522 L 610 522\" stroke=\"#fff3c4\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-opacity=\"0.55\" fill=\"none\"/>"
+    },
+    {
+      "id": "far-trees",
+      "svg": "<use href=\"#pine\" transform=\"translate(40 430) scale(0.9)\" opacity=\"0.75\"/><use href=\"#pine\" transform=\"translate(110 440) scale(1.1)\" opacity=\"0.75\"/><use href=\"#pine\" transform=\"translate(185 432) scale(0.8)\" opacity=\"0.75\"/><use href=\"#pine\" transform=\"translate(250 442) scale(1)\" opacity=\"0.75\"/><use href=\"#pine\" transform=\"translate(700 436) scale(0.9)\" opacity=\"0.75\"/><use href=\"#pine\" transform=\"translate(760 444) scale(1.15)\" opacity=\"0.75\"/>"
+    },
+    {
+      "id": "foreground",
+      "svg": "<path d=\"M 0 540 Q 200 490 420 545 Q 600 585 800 530 L 800 600 L 0 600 Z\" fill=\"#0b1420\"/><use href=\"#pine\" transform=\"translate(120 440) scale(2.6)\"/><use href=\"#pine\" transform=\"translate(290 490) rotate(3) scale(1.7)\"/><use href=\"#pine\" transform=\"translate(730 455) scale(-2.2 2.2)\"/>"
+    }
+  ],
+  "history": [
+    {
+      "t": "2026-12-29T06:08:06.724Z",
+      "tool": "gg_new_canvas",
+      "args": {
+        "width": 800,
+        "height": 600,
+        "background": "#1b2340",
+        "title": "Moonrise over the pines"
+      }
+    },
+    {
+      "t": "2026-12-29T06:08:06.733Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "pine",
+        "svg": "<rect x=\"-5\" y=\"30\" width=\"10\" height=\"30\" fill=\"#2a1d14\"/><path d=\"M 0 -60 L 22 -18 L 10 -18 L 30 14 L 14 14 L 36 40 L -36 40 L -14 14 L -30 14 L -10 -18 L -22 -18 Z\" fill=\"#0f2a2a\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:08:06.739Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "star",
+        "svg": "<path d=\"M 0 -6 L 1.5 -1.5 L 6 0 L 1.5 1.5 L 0 6 L -1.5 1.5 L -6 0 L -1.5 -1.5 Z\" fill=\"#fdf6d8\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:08:06.745Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "sky",
+        "svg": "<defs><linearGradient id=\"sky-grad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#131a35\"/><stop offset=\"0.6\" stop-color=\"#3a3f73\"/><stop offset=\"1\" stop-color=\"#e58f6b\"/></linearGradient><radialGradient id=\"moon-glow\"><stop offset=\"0\" stop-color=\"#fff3c4\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#fff3c4\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"800\" height=\"600\" fill=\"url(#sky-grad)\"/><circle cx=\"560\" cy=\"170\" r=\"150\" fill=\"url(#moon-glow)\"/><circle cx=\"560\" cy=\"170\" r=\"58\" fill=\"#fff3c4\"/><circle cx=\"540\" cy=\"155\" r=\"10\" fill=\"#e9d9a0\"/><circle cx=\"578\" cy=\"190\" r=\"14\" fill=\"#e9d9a0\"/><circle cx=\"572\" cy=\"148\" r=\"6\" fill=\"#e9d9a0\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:08:06.747Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "stars",
+        "svg": "<use href=\"#star\" transform=\"translate(80 70) scale(1)\"/><use href=\"#star\" transform=\"translate(190 130) scale(0.7)\"/><use href=\"#star\" transform=\"translate(300 60) scale(1.2)\"/><use href=\"#star\" transform=\"translate(410 110) scale(0.6)\"/><use href=\"#star\" transform=\"translate(120 210) scale(0.8)\"/><use href=\"#star\" transform=\"translate(700 60) scale(1)\"/><use href=\"#star\" transform=\"translate(740 230) scale(0.7)\"/><use href=\"#star\" transform=\"translate(250 230) scale(0.6)\"/><use href=\"#star\" transform=\"translate(360 190) scale(0.9)\"/><use href=\"#star\" transform=\"translate(660 300) scale(0.5)\"/><use href=\"#star\" transform=\"translate(40 300) scale(0.6)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:08:06.749Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "mountains",
+        "svg": "<path d=\"M 0 420 L 120 300 L 210 370 L 330 250 L 450 380 L 560 310 L 690 400 L 800 330 L 800 600 L 0 600 Z\" fill=\"#2b3160\"/><path d=\"M 330 250 L 365 290 L 340 285 L 320 300 L 305 277 Z\" fill=\"#c9cfee\" fill-opacity=\"0.7\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:08:06.750Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "lake",
+        "svg": "<path d=\"M 0 450 Q 400 420 800 450 L 800 600 L 0 600 Z\" fill=\"#232a55\"/><path d=\"M 520 455 L 600 455 M 500 475 L 620 475 M 530 497 L 590 497 M 510 522 L 610 522\" stroke=\"#fff3c4\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-opacity=\"0.55\" fill=\"none\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:08:06.752Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "far-trees",
+        "svg": "<use href=\"#pine\" transform=\"translate(40 430) scale(0.9)\" opacity=\"0.75\"/><use href=\"#pine\" transform=\"translate(110 440) scale(1.1)\" opacity=\"0.75\"/><use href=\"#pine\" transform=\"translate(185 432) scale(0.8)\" opacity=\"0.75\"/><use href=\"#pine\" transform=\"translate(250 442) scale(1)\" opacity=\"0.75\"/><use href=\"#pine\" transform=\"translate(700 436) scale(0.9)\" opacity=\"0.75\"/><use href=\"#pine\" transform=\"translate(760 444) scale(1.15)\" opacity=\"0.75\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:08:06.754Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "foreground",
+        "svg": "<path d=\"M 0 540 Q 200 490 420 545 Q 600 585 800 530 L 800 600 L 0 600 Z\" fill=\"#0b1420\"/><use href=\"#pine\" transform=\"translate(120 440) scale(2.6)\"/><use href=\"#pine\" transform=\"translate(290 490) rotate(3) scale(1.7)\"/><use href=\"#pine\" transform=\"translate(730 455) scale(-2.2 2.2)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:08:06.755Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "mountains",
+        "svg": "<path d=\"M 0 420 L 120 300 L 210 370 L 330 250 L 450 380 L 560 310 L 690 400 L 800 330 L 800 600 L 0 600 Z\" fill=\"#343b70\"/><path d=\"M 330 250 L 362 282 L 346 276 L 333 292 L 318 277 L 300 280 Z\" fill=\"#c9cfee\" fill-opacity=\"0.8\"/><path d=\"M 120 300 L 140 316 L 124 313 L 108 312 Z\" fill=\"#c9cfee\" fill-opacity=\"0.6\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T06:08:06.757Z",
+      "tool": "gg_finish",
+      "args": {
+        "author": "Claude Fable 5.2",
+        "notes": "Smoke test: moonrise over a lake with pines."
+      }
+    }
+  ],
+  "historyTruncated": false
+}

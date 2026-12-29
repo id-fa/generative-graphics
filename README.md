@@ -26,7 +26,8 @@ URL の末尾に `?url=` を付けると、このサイトに置いてある作�
 
 |Sample Image|Author|Data|
 |---|---|---|
-|![Fox-in-the-autumn-wood](sample/Fox-in-the-autumn-wood.png)|Claude Fable 5.2| |
-|![untitled](sample/gemini-helium-untitled.png)|Gemini Helium|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fgemini-helium-untitled.json)|
-|![monster-rampaging](sample/gemini-helium-monster-rampaging.png)|Gemini Helium|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fgemini-helium-monster-rampaging.json)|
+|![Moonrise-over-the-pines](sample/Moonrise-over-the-pines.png)|Claude Fable 5.2|![view data](https://id-fa.github.io/generative-graphics/?url=sample%2FMoonrise-over-the-pines.json)|
+|![Fox-in-the-autumn-wood](sample/Fox-in-the-autumn-wood.png)|Claude Fable 5.2|![view data](https://id-fa.github.io/generative-graphics/?url=sample%2FFox-in-the-autumn-wood.json)|
+|![untitled](sample/gemini-helium-untitled.png)|Gemini Helium|![view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fgemini-helium-untitled.json)|
+|![monster-rampaging](sample/gemini-helium-monster-rampaging.png)|Gemini Helium|![view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fgemini-helium-monster-rampaging.json)|
 
