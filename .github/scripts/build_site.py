@@ -10,7 +10,7 @@ import re
 import shutil
 import sys
 
-FILES = ["index.html", "app.js", "style.css", "skill.md", "analytics.js"]
+FILES = ["index.html", "app.js", "style.css", "skill.md", "analytics.js", "ogimage.webp"]
 DIRS = ["sample"]
 
 # CSP の書き換え。左辺が index.html に 1 回だけ現れることを前提にし、崩れていたらビルドを失敗させる。
