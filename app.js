@@ -66,6 +66,7 @@ let state = fresh();
 let showGrid = false;
 // ?url= で開いた作品の URL。空でなければ閲覧専用で、保存も書き込み系ツールも止める
 let viewOnly = '';
+let asking = false;
 let lastDiag = { layers: [], parts: [], warnings: [] };
 
 // ---------------------------------------------------------------- sanitize
@@ -447,6 +448,9 @@ async function call(name, args = {}) {
   const tool = TOOLS.find((t) => t.name === name);
   if (!tool) return { ok: false, error: `Unknown tool "${name}". Available: ${TOOLS.map((t) => t.name).join(', ')}.` };
   if (args === null || typeof args !== 'object' || Array.isArray(args)) return { ok: false, error: 'Arguments must be a JSON object.' };
+  if (asking && !tool.readOnly) {
+    return { ok: false, error: `The page is waiting for the human to answer a dialog about opening a drawing from a URL, so ${name} is not available yet. Retry after they answer.` };
+  }
   if (viewOnly && !tool.readOnly) {
     const error = `This drawing was opened from a URL and is view-only, so ${name} is not available. ` +
       `Read-only tools still work: ${TOOLS.filter((t) => t.readOnly).map((t) => t.name).join(', ')}. ` +
@@ -681,13 +685,26 @@ async function openRemote(raw) {
   try { url = new URL(raw, location.href); } catch { throw new Error('url パラメータを URL として解釈できません。'); }
   if (url.origin !== location.origin) throw new Error(`このサイト（${location.origin}）に置かれた JSON だけ開けます。`);
   const shown = url.href.length > 300 ? `${url.href.slice(0, 300)}…` : url.href;
-  if (!confirm(`次の作品データを読み込んで表示しますか？\n\n${shown}\n\n閲覧専用で開きます。ブラウザに保存してある作品は変更されません。`)) return false;
+  // confirm() は使わない。裏のタブや事前レンダリング中だと、Chrome はダイアログを出さずに false を返す
+  if (!await askOpen(shown)) return false;
   // 読み込み中に書き込み系ツールが呼ばれても保存済みの作品を上書きしないよう、先に閲覧専用にする
   viewOnly = url.href;
   try {
     loadProject(JSON.parse(await fetchText(url, LIMITS.fileBytes)));
   } catch (e) { viewOnly = ''; throw e; }
   return true;
+}
+
+/** ページ内のダイアログで確認する。答えを待つ間は、空の状態で保存済みの作品を上書きしないよう書き込みを止める */
+function askOpen(shown) {
+  const dlg = $('#ask-open');
+  $('#ask-open-url').textContent = shown;
+  dlg.returnValue = '';
+  asking = true;
+  return new Promise((resolve) => {
+    dlg.addEventListener('close', () => { asking = false; resolve(dlg.returnValue === 'ok'); }, { once: true });
+    dlg.showModal();
+  });
 }
 
 function showViewOnly() {

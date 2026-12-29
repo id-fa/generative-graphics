@@ -57,6 +57,11 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 #share-status:empty { display: none; }
 #save-warn { margin: 12px 0 0; padding: 8px 10px; color: var(--err); border: 1px solid var(--err); border-radius: 4px; }
 #view-note { margin: 12px 0 0; padding: 8px 10px; color: var(--warn); border: 1px solid var(--warn); border-radius: 4px; overflow-wrap: anywhere; }
+#ask-open { max-width: min(560px, 90vw); padding: 16px 20px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+#ask-open::backdrop { background: rgba(0, 0, 0, .6); }
+#ask-open p { margin: 0 0 12px; }
+#ask-open-url { color: var(--accent); overflow-wrap: anywhere; }
+#ask-open .row { display: flex; gap: 8px; justify-content: flex-end; }
 #view-note.err { color: var(--err); border-color: var(--err); }
 #warnings li { color: var(--warn); padding: 2px 0; overflow-wrap: anywhere; }
 textarea {
