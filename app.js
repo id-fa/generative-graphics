@@ -760,8 +760,14 @@ function bindUi() {
       loadProject(JSON.parse(await f.text())); $('#manual-status').textContent = `${f.name} を読み込みました。`;
     } catch (err) { $('#manual-status').textContent = `読み込み失敗: ${err.message}`; }
   });
-  $('#clear').addEventListener('click', () => {
-    if (state.layers.length + state.parts.length === 0 || confirm('現在の絵を消去して新規キャンバスにしますか？')) call('gg_new_canvas', {});
+  $('#clear').addEventListener('click', async () => {
+    if (state.layers.length + state.parts.length > 0 && !confirm('現在の絵を消去して新規キャンバスにしますか？')) return;
+    const r = await call('gg_new_canvas', {});
+    if (!r.ok) return;
+    // history は fresh() で空になっているので、ログ欄も今の gg_new_canvas の1行だけにそろえる
+    const log = $('#log');
+    log.replaceChildren(...[log.firstElementChild].filter(Boolean));
+    $('#log-note').hidden = true;
   });
   $('#run').addEventListener('click', async () => { $('#manual-status').textContent = await runManual($('#manual').value); });
 }
