@@ -12,6 +12,19 @@
 
 トークン消費量はそこまで掛からないと思います…たぶん。
 
+## Webブラウザを開けない場合
+
+Webアクセスのみ可能な場合は下記手順でも利用可能です。
+
+1. スキルとして https://github.com/id-fa/generative-graphics/tree/main/skills/ を指定して `generative-graphics` を登録する
+
+2. スキル使用を指示したプロンプトを渡す
+
+```
+@generative-graphics https://id-fa.github.io/generative-graphics/ を開き、ページ上のツール（WebMCP が無ければ window.gg.call）で猫のイラストを描いてください。描き終えたら gg_finish を呼び、gg_get_scene {include_svg: true, include_json: true} の戻り値から、json フィールドだけを cat.json に、svg フィールドを cat.svg に保存してください。
+```
+
+
 ## 作品データ(JSON)を URL で開く
 
 URL の末尾に `?url=` を付けると、このサイトに置いてある作品データを表示できます。
@@ -21,8 +34,11 @@ URL の末尾に `?url=` を付けると、このサイトに置いてある作�
 - そのまま続きを描くことはできません。続きを描きたいときは「JSON」ボタンで保存し、表示される「自分のキャンバス」のリンクで戻ってから「開く」で読み込んでください。
 - 開けるのはこのサイトと同じ場所(オリジン)にある JSON だけです。他のサイトの URL は開けません。
 
+## ローカルに展開する場合
 
----
+skill.md および skills/generative-graphics/SKILL.md内に書かれているURLを書き換えてください。
+
+## 作例
 
 |Sample Image|Author|Data|
 |---|---|---|
@@ -32,7 +48,7 @@ URL の末尾に `?url=` を付けると、このサイトに置いてある作�
 |![monster-rampaging](sample/gemini-helium-monster-rampaging.svg)|Gemini Helium|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fgemini-helium-monster-rampaging.json)|
 |![マウンドの背中](sample/Behind-the-mound.svg)|Claude Fable 5.2|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2FBehind-the-mound.json)|
 |![Wheel to Wheel — 夕暮れの最終コーナー](sample/Wheel-to-Wheel.svg)|Claude Fable 5.2|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2FWheel-to-Wheel.json)|
-
+|![Cat in the hill](sample/qwen4-Cat-on-the-hill.svg)|Qwen4-35B-A3B UD-IQ2_XXS|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fqwen4-Cat-on-the-hill.json)|
 
 ## 関連
 
