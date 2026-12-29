@@ -30,4 +30,6 @@ URL の末尾に `?url=` を付けると、このサイトに置いてある作�
 |![Fox-in-the-autumn-wood](sample/Fox-in-the-autumn-wood.png)|Claude Fable 5.2|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2FFox-in-the-autumn-wood.json)|
 |![untitled](sample/gemini-helium-untitled.png)|Gemini Helium|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fgemini-helium-untitled.json)|
 |![monster-rampaging](sample/gemini-helium-monster-rampaging.png)|Gemini Helium|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fgemini-helium-monster-rampaging.json)|
+|![マウンドの背中](sample/Behind-the-mound.png)|Claude Fable 5.2|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2FBehind-the-mound.json)|
+
 
