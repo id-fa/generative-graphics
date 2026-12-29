@@ -12,10 +12,21 @@
 
 トークン消費量はそこまで掛からないと思います…たぶん。
 
+## 作品データ(JSON)を URL で開く
+
+URL の末尾に `?url=` を付けると、このサイトに置いてある作品データを表示できます。
+
+- 開く前に確認ダイアログが出ます。
+- 閲覧専用です。ブラウザには保存されないので、描きかけの自分の作品は消えません。
+- そのまま続きを描くことはできません。続きを描きたいときは「JSON」ボタンで保存し、表示される「自分のキャンバス」のリンクで戻ってから「開く」で読み込んでください。
+- 開けるのはこのサイトと同じ場所(オリジン)にある JSON だけです。他のサイトの URL は開けません。
+
 
 ---
 
 |Sample Image|LLM|
 |---|---|
-|![Fox-in-the-autumn-wood](sample/Fox-in-the-autumn-wood.png)|Claude Fable 5.1|
-|![untitled](sample/gemini-helium-untitled.png)|Gemini Helium|
+|![Fox-in-the-autumn-wood](sample/Fox-in-the-autumn-wood.png)|Claude Fable 5.2| |
+|![untitled](sample/gemini-helium-untitled.png)|Gemini Helium|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fgemini-helium-untitled.json)|
+|![monster-rampaging](sample/gemini-helium-monster-rampaging.png)|Gemini Helium|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fgemini-helium-monster-rampaging.json)|
+

@@ -37,6 +37,7 @@ const LIMITS = {
   rendered: 20_000,        // <use> 展開後の要素数
   historyEntries: 1000,    // 操作ログの件数
   historyChars: 1_500_000, // 操作ログの合計文字数（自動保存が localStorage の約 5MB に収まるように）
+  fileBytes: 8_000_000,    // 読み込む作品 JSON のバイト数（ファイル・URL とも。パースする前に弾く）
 };
 
 const $ = (s) => document.querySelector(s);
@@ -63,6 +64,8 @@ function fresh(o = {}) {
 
 let state = fresh();
 let showGrid = false;
+// ?url= で開いた作品の URL。空でなければ閲覧専用で、保存も書き込み系ツールも止める
+let viewOnly = '';
 let lastDiag = { layers: [], parts: [], warnings: [] };
 
 // ---------------------------------------------------------------- sanitize
@@ -266,7 +269,8 @@ function render() {
   if (showGrid) svg.appendChild(parseSvg(`<svg xmlns="${NS}">${gridMarkup(w, h)}</svg>`).firstElementChild);
   renderPanel();
   let saveError = '';
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { saveError = e.name; console.warn('autosave failed:', e); }
+  // 閲覧専用のときは保存しない（保存済みの自分の作品を上書きしないため）
+  if (!viewOnly) try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { saveError = e.name; console.warn('autosave failed:', e); }
   $('#save-warn').hidden = !saveError;
   return lastDiag;
 }
@@ -443,6 +447,13 @@ async function call(name, args = {}) {
   const tool = TOOLS.find((t) => t.name === name);
   if (!tool) return { ok: false, error: `Unknown tool "${name}". Available: ${TOOLS.map((t) => t.name).join(', ')}.` };
   if (args === null || typeof args !== 'object' || Array.isArray(args)) return { ok: false, error: 'Arguments must be a JSON object.' };
+  if (viewOnly && !tool.readOnly) {
+    const error = `This drawing was opened from a URL and is view-only, so ${name} is not available. ` +
+      `Read-only tools still work: ${TOOLS.filter((t) => t.readOnly).map((t) => t.name).join(', ')}. ` +
+      'To draw, the human must open this page without the "url" parameter.';
+    logLine(name, args, false, 'view-only');
+    return { ok: false, error };
+  }
   // 巻き戻し用のコピーは状態を書き換えるツールのときだけ取る
   const backup = tool.readOnly ? null : JSON.stringify(state);
   try {
@@ -571,7 +582,22 @@ async function shareToX() {
 
 /** 保存データ・外部ファイルは信用せず、必ずサニタイズし直して取り込む */
 function loadProject(data) {
-  if (!data || data.format !== FORMAT) throw new Error(`format が "${FORMAT}" の JSON ではありません。`);
+  if (!data || typeof data !== 'object' || data.format !== FORMAT) throw new Error(`format が "${FORMAT}" の JSON ではありません。`);
+  // 重い処理（sanitize・描画）の前に、形・件数・合計文字数・id の重複を確かめる
+  const ids = new Set();
+  let chars = 0;
+  for (const [key, idKey] of [['parts', 'name'], ['layers', 'id']]) {
+    const list = data[key] ?? [];
+    if (!Array.isArray(list)) throw new Error(`${key} が配列ではありません。`);
+    if (list.length > LIMITS.items) throw new Error(`${key} が多すぎます（${list.length} 件、上限 ${LIMITS.items}）。`);
+    for (const x of list) {
+      if (!x || typeof x !== 'object' || typeof x.svg !== 'string') throw new Error(`${key} の要素の形が正しくありません。`);
+      if (ids.has(x[idKey])) throw new Error(`id "${String(x[idKey]).slice(0, 64)}" が重複しています。`);
+      ids.add(x[idKey]);
+      chars += x.svg.length;
+    }
+  }
+  if (chars > LIMITS.total) throw new Error(`マークアップの合計が大きすぎます（${chars} 文字、上限 ${LIMITS.total}）。`);
   const canvas = { width: data.width, height: data.height, background: data.background };
   checkCanvas(canvas);
   const next = fresh({ ...canvas, title: String(data.title || 'untitled').slice(0, 120) });
@@ -579,12 +605,67 @@ function loadProject(data) {
   next.notes = String(data.notes || '').slice(0, 2000);
   for (const p of data.parts || []) { checkId(p.name, 'Part name'); next.parts.push({ name: p.name, svg: sanitize(p.svg, `Part "${p.name}"`) }); }
   for (const l of data.layers || []) { checkId(l.id, 'Layer id'); next.layers.push({ id: l.id, svg: sanitize(l.svg, `Layer "${l.id}"`) }); }
-  next.history = Array.isArray(data.history) ? data.history : [];
-  next.historyTruncated = !!data.historyTruncated;
+  // 操作ログは描画には使わないが、書き出しに含まれるので形だけ整える
+  const log = Array.isArray(data.history) ? data.history : [];
+  next.history = log.slice(-LIMITS.historyEntries)
+    .filter((e) => e && typeof e === 'object' && typeof e.tool === 'string' && e.args && typeof e.args === 'object' && !Array.isArray(e.args))
+    .map((e) => ({ t: String(e.t ?? '').slice(0, 40), tool: e.tool.slice(0, 64), args: e.args }));
+  next.historyTruncated = !!data.historyTruncated || next.history.length < log.length;
   const prev = state;
   state = next;
   trimHistory();
   try { render(); } catch (e) { state = prev; render(); throw e; }
+}
+
+/** 上限つきで本文を読む。Content-Length は信用できないので、受け取りながら数える（展開後のバイト数） */
+async function fetchText(url, maxBytes) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 20_000);
+  try {
+    const res = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (new URL(res.url).origin !== location.origin) throw new Error('別のサイトへ転送されました。');
+    const reader = res.body.getReader();
+    const chunks = [];
+    let size = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.length;
+      if (size > maxBytes) { reader.cancel(); throw new Error(`ファイルが大きすぎます（上限 ${maxBytes / 1e6} MB）。`); }
+      chunks.push(value);
+    }
+    return new TextDecoder('utf-8', { fatal: true }).decode(await new Blob(chunks).arrayBuffer());
+  } catch (e) {
+    throw e.name === 'AbortError' ? new Error('読み込みがタイムアウトしました。') : e;
+  } finally { clearTimeout(timer); }
+}
+
+/**
+ * ?url= の JSON を閲覧専用で開く。同じオリジンの URL だけ（CSP の connect-src 'self' とも一致）。
+ * 開いたら true、ユーザーが断ったら false。失敗は例外で、その場合は閲覧専用にならない。
+ */
+async function openRemote(raw) {
+  let url;
+  try { url = new URL(raw, location.href); } catch { throw new Error('url パラメータを URL として解釈できません。'); }
+  if (url.origin !== location.origin) throw new Error(`このサイト（${location.origin}）に置かれた JSON だけ開けます。`);
+  const shown = url.href.length > 300 ? `${url.href.slice(0, 300)}…` : url.href;
+  if (!confirm(`次の作品データを読み込んで表示しますか？\n\n${shown}\n\n閲覧専用で開きます。ブラウザに保存してある作品は変更されません。`)) return false;
+  // 読み込み中に書き込み系ツールが呼ばれても保存済みの作品を上書きしないよう、先に閲覧専用にする
+  viewOnly = url.href;
+  try {
+    loadProject(JSON.parse(await fetchText(url, LIMITS.fileBytes)));
+  } catch (e) { viewOnly = ''; throw e; }
+  return true;
+}
+
+function showViewOnly() {
+  for (const s of ['#title', '#open', '#clear', '#run', '#manual']) $(s).disabled = true;
+  $('#open').parentElement.classList.add('disabled');
+  const back = Object.assign(document.createElement('a'), { href: location.pathname, textContent: '自分のキャンバス' });
+  const note = $('#view-note');
+  note.replaceChildren(`閲覧専用: ${decodeURI(new URL(viewOnly).pathname)} を表示中です。ブラウザには保存されず、続きは描けません。続きを描くには JSON を保存してから、`, back, ' の「開く」で読み込んでください。');
+  note.hidden = false;
 }
 
 /** 手動入力: ツール呼び出し JSON（単体 or 配列）か、SVG 文書そのもの */
@@ -615,7 +696,7 @@ async function runManual(text) {
 }
 
 function bindUi() {
-  $('#title').addEventListener('change', (e) => { state.title = e.target.value.slice(0, 120) || 'untitled'; render(); });
+  $('#title').addEventListener('change', (e) => { if (viewOnly) return; state.title = e.target.value.slice(0, 120) || 'untitled'; render(); });
   $('#grid').addEventListener('change', (e) => { showGrid = e.target.checked; render(); });
   $('#dl-svg').addEventListener('click', () => download(`${slug()}.svg`, new Blob([buildSvg()], { type: 'image/svg+xml' })));
   $('#dl-png').addEventListener('click', async () => download(`${slug()}.png`, await pngBlob()));
@@ -625,9 +706,11 @@ function bindUi() {
   $('#open').addEventListener('change', async (e) => {
     const f = e.target.files[0];
     e.target.value = '';
-    if (!f) return;
-    try { loadProject(JSON.parse(await f.text())); $('#manual-status').textContent = `${f.name} を読み込みました。`; }
-    catch (err) { $('#manual-status').textContent = `読み込み失敗: ${err.message}`; }
+    if (!f || viewOnly) return;
+    try {
+      if (f.size > LIMITS.fileBytes) throw new Error(`ファイルが大きすぎます（上限 ${LIMITS.fileBytes / 1e6} MB）。`);
+      loadProject(JSON.parse(await f.text())); $('#manual-status').textContent = `${f.name} を読み込みました。`;
+    } catch (err) { $('#manual-status').textContent = `読み込み失敗: ${err.message}`; }
   });
   $('#clear').addEventListener('click', () => {
     if (state.layers.length + state.parts.length === 0 || confirm('現在の絵を消去して新規キャンバスにしますか？')) call('gg_new_canvas', {});
@@ -669,9 +752,24 @@ window.gg = {
   get state() { return structuredClone(state); },
 };
 
+async function boot() {
+  const raw = new URLSearchParams(location.search).get('url');
+  if (raw) {
+    try {
+      if (await openRemote(raw)) { showViewOnly(); return; }
+    } catch (e) {
+      console.warn('remote open failed:', e);
+      const note = $('#view-note');
+      note.textContent = `url で指定された作品を開けませんでした: ${e.message}`;
+      note.classList.add('err');
+      note.hidden = false;
+    }
+  }
+  try {
+    const saved = localStorage.getItem(STORE_KEY);
+    if (saved) loadProject(JSON.parse(saved)); else render();
+  } catch (e) { console.warn('saved state discarded:', e); state = fresh(); render(); }
+}
+
 bindUi();
-try {
-  const saved = localStorage.getItem(STORE_KEY);
-  if (saved) loadProject(JSON.parse(saved)); else render();
-} catch (e) { console.warn('saved state discarded:', e); state = fresh(); render(); }
-registerWebMcp();
+boot().finally(registerWebMcp);
