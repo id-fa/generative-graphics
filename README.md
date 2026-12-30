@@ -14,15 +14,19 @@
 
 ## Webブラウザを開けない場合
 
-Webアクセスのみ可能な場合は下記手順でも利用可能です。
+Webアクセスのみ可能な場合(Playwrightなど)は下記手順でも利用可能です。
 
 1. スキルとして https://github.com/id-fa/generative-graphics/tree/main/skills/ を指定して `generative-graphics` を登録する
 
 2. スキル使用を指示したプロンプトを渡す
 
 ```
-@generative-graphics https://id-fa.github.io/generative-graphics/ を開き、ページ上のツール（WebMCP が無ければ window.gg.call）で猫のイラストを描いてください。描き終えたら gg_finish を呼び、gg_get_scene {include_svg: true, include_json: true} の戻り値から、json フィールドだけを cat.json に、svg フィールドを cat.svg に保存してください。
+@generative-graphics https://id-fa.github.io/generative-graphics/ を開き、ページ上のツール（WebMCP が無ければ window.gg.call）で猫のイラストを描いてください。
+描き終えたら gg_finish を呼び、gg_get_scene {include_svg: true, include_json: true} の戻り値から、json フィールドだけを cat.json に、svg フィールドを cat.svg に保存してください。
+jsonが途中で切れる場合は、ページ上のダウンロードボタンをクリックすると、ブラウザが完全なファイルをダウンロードフォルダに保存します：JSONの場合は `document.querySelector(「#dl-json」).click()`  SVGは `#dl-svg`
 ```
+
+「猫のイラスト」「cat.svg」「cat.json」は適宜書き換えてください
 
 
 ## 作品データ(JSON)を URL で開く
@@ -48,7 +52,8 @@ skill.md および skills/generative-graphics/SKILL.md内に書かれているUR
 |![monster-rampaging](sample/gemini-helium-monster-rampaging.svg)|Gemini Helium|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fgemini-helium-monster-rampaging.json)|
 |![マウンドの背中](sample/Behind-the-mound.svg)|Claude Fable 5.2|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2FBehind-the-mound.json)|
 |![Wheel to Wheel — 夕暮れの最終コーナー](sample/Wheel-to-Wheel.svg)|Claude Fable 5.2|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2FWheel-to-Wheel.json)|
-|![Cat in the hill](sample/qwen4-Cat-on-the-hill.svg)|Qwen4-35B-A3B UD-IQ2_XXS|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fqwen4-Cat-on-the-hill.json)|
+|![Cat in the hill](sample/qwen4-Cat-on-the-hill.svg)|Qwen4-35B-A3B UD-IQ2_XXS (unsloth desktop)|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fqwen4-Cat-on-the-hill.json)|
+|![Cat](sample/muse-cat.svg)|Muse Glimmer 1.5 CHiPS-UD-IQ4_XS (strata)|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fmuse-cat.json)|
 
 ## 関連
 

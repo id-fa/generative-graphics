@@ -1,117 +1,209 @@
 {
   "format": "generative-graphics/1",
-  "title": "Cat on the hill",
+  "title": "猫と草原",
   "width": 800,
   "height": 600,
-  "background": "#ffffff",
-  "author": "agent",
-  "notes": "A ginger cat sitting on a grassy hill",
+  "background": "#eaf7ff",
+  "author": "Chat",
+  "notes": "generative-graphics canvas demo",
   "parts": [
     {
-      "name": "cloud",
-      "svg": "<g fill=\"#ffffff\" fill-opacity=\"0.95\"><ellipse cx=\"0\" cy=\"0\" rx=\"46\" ry=\"20\"/><ellipse cx=\"-30\" cy=\"-8\" rx=\"28\" ry=\"16\"/><ellipse cx=\"28\" cy=\"-10\" rx=\"30\" ry=\"17\"/></g>"
+      "name": "eye",
+      "svg": "<ellipse rx=\"10\" ry=\"12\" fill=\"#5a3620\"/><circle cx=\"-3.5\" cy=\"-4.5\" r=\"3.5\" fill=\"#ffffff\"/><circle cx=\"2.5\" cy=\"3\" r=\"1.6\" fill=\"#ffffff\" fill-opacity=\"0.8\"/>"
     },
     {
-      "name": "cat",
-      "svg": "<path d=\"M 52 70 C 118 84 128 20 88 2\" fill=\"none\" stroke=\"#d98a3f\" stroke-width=\"16\" stroke-linecap=\"round\"/><path d=\"M -65 90 C -78 25 -55 -32 0 -34 C 55 -32 78 25 65 90 Z\" fill=\"#e8a15c\"/><path d=\"M -58 10 L -40 16 M -62 34 L -42 40 M -60 58 L -42 62\" stroke=\"#c97f3f\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"0\" cy=\"38\" rx=\"28\" ry=\"50\" fill=\"#fdf3e3\"/><ellipse cx=\"-30\" cy=\"86\" rx=\"17\" ry=\"10\" fill=\"#fbeedd\"/><ellipse cx=\"30\" cy=\"86\" rx=\"17\" ry=\"10\" fill=\"#fbeedd\"/><circle cx=\"0\" cy=\"-70\" r=\"48\" fill=\"#e8a15c\"/><path d=\"M -44 -95 L -34 -142 L -8 -106 Z\" fill=\"#e8a15c\"/><path d=\"M -36 -102 L -31 -132 L -14 -107 Z\" fill=\"#f2b3bf\"/><path d=\"M 44 -95 L 34 -142 L 8 -106 Z\" fill=\"#e8a15c\"/><path d=\"M 36 -102 L 31 -132 L 14 -107 Z\" fill=\"#f2b3bf\"/><path d=\"M -10 -114 L -8 -98 M 0 -116 L 0 -98 M 10 -114 L 8 -98\" stroke=\"#c97f3f\" stroke-width=\"6\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"-20\" cy=\"-72\" r=\"5\" fill=\"#3a2a1a\"/><circle cx=\"20\" cy=\"-72\" r=\"5\" fill=\"#3a2a1a\"/><circle cx=\"-22\" cy=\"-74\" r=\"1.5\" fill=\"#ffffff\"/><circle cx=\"18\" cy=\"-74\" r=\"1.5\" fill=\"#ffffff\"/><ellipse cx=\"-34\" cy=\"-56\" rx=\"7\" ry=\"4\" fill=\"#f2b3bf\" fill-opacity=\"0.7\"/><ellipse cx=\"34\" cy=\"-56\" rx=\"7\" ry=\"4\" fill=\"#f2b3bf\" fill-opacity=\"0.7\"/><path d=\"M 0 -58 L -5 -51 L 5 -51 Z\" fill=\"#e78a9a\"/><path d=\"M 0 -51 L 0 -46 M 0 -46 Q -6 -40 -12 -46 M 0 -46 Q 6 -40 12 -46\" stroke=\"#3a2a1a\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M -30 -60 L -62 -66 M -30 -54 L -60 -48 M 30 -60 L 62 -66 M 30 -54 L 60 -48\" stroke=\"#fdf3e3\" stroke-width=\"2\" fill=\"none\"/>"
+      "name": "cat_head",
+      "svg": "<path d=\"M -58 -30 L -38 -86 L -10 -48 Z\" fill=\"#e08a3c\"/><path d=\"M 58 -30 L 38 -86 L 10 -48 Z\" fill=\"#e08a3c\"/><path d=\"M -48 -42 L -38 -70 L -22 -50 Z\" fill=\"#f4b0a0\"/><path d=\"M 48 -42 L 38 -70 L 22 -50 Z\" fill=\"#f4b0a0\"/><circle cx=\"0\" cy=\"0\" r=\"62\" fill=\"#f0954a\"/><path d=\"M 0 -58 L 0 -42\" stroke=\"#d97f2e\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M -18 -55 L -13 -40\" stroke=\"#d97f2e\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M 18 -55 L 13 -40\" stroke=\"#d97f2e\" stroke-width=\"7\" stroke-linecap=\"round\"/><use href=\"#eye\" transform=\"translate(-26 -6)\"/><use href=\"#eye\" transform=\"translate(26 -6)\"/><path d=\"M -5 8 L 5 8 L 0 15 Z\" fill=\"#e8837f\"/><path d=\"M -10 20 Q 0 28 10 20\" stroke=\"#7a4a2b\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"-40\" cy=\"16\" rx=\"9\" ry=\"5\" fill=\"#f4b8a0\" fill-opacity=\"0.85\"/><ellipse cx=\"40\" cy=\"16\" rx=\"9\" ry=\"5\" fill=\"#f4b8a0\" fill-opacity=\"0.85\"/><path d=\"M -72 6 L -42 8 M -74 16 L -44 16 M -70 26 L -42 23 M 72 6 L 42 8 M 74 16 L 44 16 M 70 26 L 42 23\" stroke=\"#fff2dc\" stroke-width=\"3\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "name": "cloud",
+      "svg": "<ellipse cx=\"0\" cy=\"0\" rx=\"55\" ry=\"18\" fill=\"#ffffff\"/><circle cx=\"-25\" cy=\"-12\" r=\"17\" fill=\"#ffffff\"/><circle cx=\"6\" cy=\"-16\" r=\"21\" fill=\"#ffffff\"/><circle cx=\"33\" cy=\"-7\" r=\"14\" fill=\"#ffffff\"/>"
+    },
+    {
+      "name": "flower",
+      "svg": "<ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(0)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(60)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(120)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(180)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(240)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(300)\"/><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#ffd76e\"/>"
+    },
+    {
+      "name": "flower_pink",
+      "svg": "<ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(0)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(60)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(120)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(180)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(240)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(300)\"/><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#ffd76e\"/>"
+    },
+    {
+      "name": "butterfly",
+      "svg": "<path d=\"M 0 0 C -32 -28 -38 6 -14 10 C -5 11 -1 6 0 0 Z\" fill=\"#f6a9c3\"/><path d=\"M 0 0 C 32 -28 38 6 14 10 C 5 11 1 6 0 0 Z\" fill=\"#f6a9c3\"/><path d=\"M 0 -8 L 0 12\" stroke=\"#6b5a6e\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M -2 -8 Q -7 -16 -11 -18 M 2 -8 Q 7 -16 11 -18\" stroke=\"#6b5a6e\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "name": "grass_tuft",
+      "svg": "<path d=\"M 0 0 Q -3 -16 -12 -24 M 0 0 Q 0 -18 1 -28 M 0 0 Q 4 -14 12 -22\" stroke=\"#4f8b43\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\"/>"
     }
   ],
   "layers": [
     {
       "id": "sky",
-      "svg": "<defs><linearGradient id=\"sky-grad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"600\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#a8dcf0\"/><stop offset=\"1\" stop-color=\"#eaf7fd\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"800\" height=\"600\" fill=\"url(#sky-grad)\"/><circle cx=\"700\" cy=\"95\" r=\"58\" fill=\"#ffd35c\" fill-opacity=\"0.35\"/><circle cx=\"700\" cy=\"95\" r=\"40\" fill=\"#ffce45\"/>"
+      "svg": "<defs><linearGradient id=\"skyGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a9dcf3\"/><stop offset=\"1\" stop-color=\"#eaf7ff\"/></linearGradient></defs><rect width=\"800\" height=\"600\" fill=\"url(#skyGrad)\"/><circle cx=\"110\" cy=\"105\" r=\"58\" fill=\"#ffe89a\" fill-opacity=\"0.45\"/><circle cx=\"110\" cy=\"105\" r=\"44\" fill=\"#ffd76e\"/><circle cx=\"103\" cy=\"98\" r=\"20\" fill=\"#fff3c4\"/>"
     },
     {
       "id": "clouds",
-      "svg": "<use href=\"#cloud\" transform=\"translate(150 110) scale(1)\"/><use href=\"#cloud\" transform=\"translate(330 60) scale(0.7)\"/><use href=\"#cloud\" transform=\"translate(545 95) scale(0.85)\"/>"
+      "svg": "<use href=\"#cloud\" transform=\"translate(320 85) scale(1.1)\"/><use href=\"#cloud\" transform=\"translate(620 60) scale(0.85)\"/><use href=\"#cloud\" transform=\"translate(710 150) scale(0.6)\"/>"
     },
     {
-      "id": "ground",
-      "svg": "<path d=\"M 0 520 Q 400 495 800 525 L 800 600 L 0 600 Z\" fill=\"#8fbf6a\"/><ellipse cx=\"415\" cy=\"534\" rx=\"135\" ry=\"17\" fill=\"#000000\" fill-opacity=\"0.15\"/>"
+      "id": "hills",
+      "svg": "<path d=\"M 0 430 Q 200 370 420 420 Q 620 465 800 410 L 800 600 L 0 600 Z\" fill=\"#b8d99b\"/><path d=\"M 0 480 Q 250 440 480 470 Q 680 495 800 470 L 800 600 L 0 600 Z\" fill=\"#8fbf6a\"/>"
     },
     {
-      "id": "catsubject",
-      "svg": "<use href=\"#cat\" transform=\"translate(400 400) scale(1.5)\"/>"
+      "id": "back_flowers",
+      "svg": "<use href=\"#flower\" transform=\"translate(150 452) scale(0.9)\"/><use href=\"#flower_pink\" transform=\"translate(235 470) scale(0.8)\"/><use href=\"#flower\" transform=\"translate(660 455) scale(0.85)\"/><use href=\"#flower_pink\" transform=\"translate(735 490) scale(0.9)\"/><use href=\"#flower\" transform=\"translate(90 512) scale(1)\"/>"
+    },
+    {
+      "id": "cat",
+      "svg": "<ellipse cx=\"400\" cy=\"508\" rx=\"130\" ry=\"22\" fill=\"#3a6b2f\" fill-opacity=\"0.25\"/><path d=\"M 470 460 Q 545 455 538 398 Q 533 352 492 360\" stroke=\"#f0954a\" stroke-width=\"26\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M 541 420 L 519 424 M 543 396 L 521 394\" stroke=\"#d97f2e\" stroke-width=\"7\" stroke-linecap=\"round\"/><ellipse cx=\"400\" cy=\"420\" rx=\"82\" ry=\"88\" fill=\"#f0954a\"/><path d=\"M 335 370 Q 318 395 326 425 M 330 420 Q 310 445 320 470\" stroke=\"#d97f2e\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M 465 370 Q 482 395 474 425 M 470 420 Q 490 445 480 470\" stroke=\"#d97f2e\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"400\" cy=\"432\" rx=\"52\" ry=\"66\" fill=\"#ffefd6\"/><ellipse cx=\"365\" cy=\"492\" rx=\"26\" ry=\"14\" fill=\"#f0954a\"/><ellipse cx=\"435\" cy=\"492\" rx=\"26\" ry=\"14\" fill=\"#f0954a\"/><path d=\"M 358 486 L 358 494 M 372 486 L 372 494 M 428 486 L 428 494 M 442 486 L 442 494\" stroke=\"#d97f2e\" stroke-width=\"3\" stroke-linecap=\"round\"/><use href=\"#cat_head\" transform=\"translate(400 300) scale(1.15)\"/>"
+    },
+    {
+      "id": "foreground",
+      "svg": "<path d=\"M 0 555 Q 200 535 420 552 Q 640 568 800 545 L 800 600 L 0 600 Z\" fill=\"#7cae5a\"/><use href=\"#grass_tuft\" transform=\"translate(120 592) scale(1.3)\"/><use href=\"#grass_tuft\" transform=\"translate(300 585) scale(1.1)\"/><use href=\"#grass_tuft\" transform=\"translate(620 590) scale(1.4)\"/><use href=\"#grass_tuft\" transform=\"translate(760 578) scale(1)\"/><use href=\"#flower_pink\" transform=\"translate(180 560) scale(1.3)\"/><use href=\"#flower\" transform=\"translate(690 572) scale(1.4)\"/>"
     },
     {
       "id": "details",
-      "svg": "<path d=\"M 120 560 L 126 540 M 132 560 L 138 542\" stroke=\"#4e8f3a\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M 660 575 L 666 555 M 672 575 L 678 557\" stroke=\"#4e8f3a\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"200\" cy=\"585\" r=\"6\" fill=\"#f2b3bf\"/><circle cx=\"200\" cy=\"585\" r=\"2.5\" fill=\"#ffce45\"/><circle cx=\"610\" cy=\"592\" r=\"6\" fill=\"#ffffff\"/><circle cx=\"610\" cy=\"592\" r=\"2.5\" fill=\"#ffce45\"/>"
+      "svg": "<use href=\"#butterfly\" transform=\"translate(235 210) rotate(-12) scale(1.1)\"/><use href=\"#butterfly\" transform=\"translate(600 250) rotate(10) scale(0.7)\"/>"
     }
   ],
   "history": [
     {
-      "t": "2026-12-29T21:42:23.396Z",
+      "t": "2026-12-29T23:36:17.558Z",
       "tool": "gg_new_canvas",
       "args": {
         "width": 800,
         "height": 600,
-        "background": "#ffffff",
-        "title": "Cat on the hill"
+        "background": "#eaf7ff",
+        "title": "猫と草原"
       }
     },
     {
-      "t": "2026-12-29T21:42:23.397Z",
+      "t": "2026-12-29T23:36:17.567Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "eye",
+        "svg": "<ellipse rx=\"10\" ry=\"12\" fill=\"#5a3620\"/><circle cx=\"-3.5\" cy=\"-4.5\" r=\"3.5\" fill=\"#ffffff\"/><circle cx=\"2.5\" cy=\"3\" r=\"1.6\" fill=\"#ffffff\" fill-opacity=\"0.8\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T23:36:17.570Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "cat_head",
+        "svg": "<path d=\"M -58 -30 L -38 -86 L -10 -48 Z\" fill=\"#e08a3c\"/><path d=\"M 58 -30 L 38 -86 L 10 -48 Z\" fill=\"#e08a3c\"/><path d=\"M -48 -42 L -38 -70 L -22 -50 Z\" fill=\"#f4b0a0\"/><path d=\"M 48 -42 L 38 -70 L 22 -50 Z\" fill=\"#f4b0a0\"/><circle cx=\"0\" cy=\"0\" r=\"62\" fill=\"#f0954a\"/><path d=\"M 0 -58 L 0 -42\" stroke=\"#d97f2e\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M -18 -55 L -13 -40\" stroke=\"#d97f2e\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M 18 -55 L 13 -40\" stroke=\"#d97f2e\" stroke-width=\"7\" stroke-linecap=\"round\"/><use href=\"#eye\" transform=\"translate(-26 -6)\"/><use href=\"#eye\" transform=\"translate(26 -6)\"/><path d=\"M -5 8 L 5 8 L 0 15 Z\" fill=\"#e8837f\"/><path d=\"M -10 20 Q 0 28 10 20\" stroke=\"#7a4a2b\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"-40\" cy=\"16\" rx=\"9\" ry=\"5\" fill=\"#f4b8a0\" fill-opacity=\"0.85\"/><ellipse cx=\"40\" cy=\"16\" rx=\"9\" ry=\"5\" fill=\"#f4b8a0\" fill-opacity=\"0.85\"/><path d=\"M -72 6 L -42 8 M -74 16 L -44 16 M -70 26 L -42 23 M 72 6 L 42 8 M 74 16 L 44 16 M 70 26 L 42 23\" stroke=\"#fff2dc\" stroke-width=\"3\" stroke-linecap=\"round\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T23:36:17.575Z",
       "tool": "gg_define_part",
       "args": {
         "name": "cloud",
-        "svg": "<g fill=\"#ffffff\" fill-opacity=\"0.95\"><ellipse cx=\"0\" cy=\"0\" rx=\"46\" ry=\"20\"/><ellipse cx=\"-30\" cy=\"-8\" rx=\"28\" ry=\"16\"/><ellipse cx=\"28\" cy=\"-10\" rx=\"30\" ry=\"17\"/></g>"
+        "svg": "<ellipse cx=\"0\" cy=\"0\" rx=\"55\" ry=\"18\" fill=\"#ffffff\"/><circle cx=\"-25\" cy=\"-12\" r=\"17\" fill=\"#ffffff\"/><circle cx=\"6\" cy=\"-16\" r=\"21\" fill=\"#ffffff\"/><circle cx=\"33\" cy=\"-7\" r=\"14\" fill=\"#ffffff\"/>"
       }
     },
     {
-      "t": "2026-12-29T21:42:23.398Z",
+      "t": "2026-12-29T23:36:17.577Z",
       "tool": "gg_define_part",
       "args": {
-        "name": "cat",
-        "svg": "<path d=\"M 52 70 C 118 84 128 20 88 2\" fill=\"none\" stroke=\"#d98a3f\" stroke-width=\"16\" stroke-linecap=\"round\"/><path d=\"M -65 90 C -78 25 -55 -32 0 -34 C 55 -32 78 25 65 90 Z\" fill=\"#e8a15c\"/><path d=\"M -58 10 L -40 16 M -62 34 L -42 40 M -60 58 L -42 62\" stroke=\"#c97f3f\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"0\" cy=\"38\" rx=\"28\" ry=\"50\" fill=\"#fdf3e3\"/><ellipse cx=\"-30\" cy=\"86\" rx=\"17\" ry=\"10\" fill=\"#fbeedd\"/><ellipse cx=\"30\" cy=\"86\" rx=\"17\" ry=\"10\" fill=\"#fbeedd\"/><circle cx=\"0\" cy=\"-70\" r=\"48\" fill=\"#e8a15c\"/><path d=\"M -44 -95 L -34 -142 L -8 -106 Z\" fill=\"#e8a15c\"/><path d=\"M -36 -102 L -31 -132 L -14 -107 Z\" fill=\"#f2b3bf\"/><path d=\"M 44 -95 L 34 -142 L 8 -106 Z\" fill=\"#e8a15c\"/><path d=\"M 36 -102 L 31 -132 L 14 -107 Z\" fill=\"#f2b3bf\"/><path d=\"M -10 -114 L -8 -98 M 0 -116 L 0 -98 M 10 -114 L 8 -98\" stroke=\"#c97f3f\" stroke-width=\"6\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"-20\" cy=\"-72\" r=\"5\" fill=\"#3a2a1a\"/><circle cx=\"20\" cy=\"-72\" r=\"5\" fill=\"#3a2a1a\"/><circle cx=\"-22\" cy=\"-74\" r=\"1.5\" fill=\"#ffffff\"/><circle cx=\"18\" cy=\"-74\" r=\"1.5\" fill=\"#ffffff\"/><ellipse cx=\"-34\" cy=\"-56\" rx=\"7\" ry=\"4\" fill=\"#f2b3bf\" fill-opacity=\"0.7\"/><ellipse cx=\"34\" cy=\"-56\" rx=\"7\" ry=\"4\" fill=\"#f2b3bf\" fill-opacity=\"0.7\"/><path d=\"M 0 -58 L -5 -51 L 5 -51 Z\" fill=\"#e78a9a\"/><path d=\"M 0 -51 L 0 -46 M 0 -46 Q -6 -40 -12 -46 M 0 -46 Q 6 -40 12 -46\" stroke=\"#3a2a1a\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M -30 -60 L -62 -66 M -30 -54 L -60 -48 M 30 -60 L 62 -66 M 30 -54 L 60 -48\" stroke=\"#fdf3e3\" stroke-width=\"2\" fill=\"none\"/>"
+        "name": "flower",
+        "svg": "<ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(0)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(60)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(120)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(180)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(240)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#ffffff\" transform=\"rotate(300)\"/><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#ffd76e\"/>"
       }
     },
     {
-      "t": "2026-12-29T21:42:23.399Z",
+      "t": "2026-12-29T23:36:17.580Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "flower_pink",
+        "svg": "<ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(0)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(60)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(120)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(180)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(240)\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"7\" ry=\"12\" fill=\"#f6a9c3\" transform=\"rotate(300)\"/><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#ffd76e\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T23:36:17.582Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "butterfly",
+        "svg": "<path d=\"M 0 0 C -32 -28 -38 6 -14 10 C -5 11 -1 6 0 0 Z\" fill=\"#f6a9c3\"/><path d=\"M 0 0 C 32 -28 38 6 14 10 C 5 11 1 6 0 0 Z\" fill=\"#f6a9c3\"/><path d=\"M 0 -8 L 0 12\" stroke=\"#6b5a6e\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M -2 -8 Q -7 -16 -11 -18 M 2 -8 Q 7 -16 11 -18\" stroke=\"#6b5a6e\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T23:36:17.584Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "grass_tuft",
+        "svg": "<path d=\"M 0 0 Q -3 -16 -12 -24 M 0 0 Q 0 -18 1 -28 M 0 0 Q 4 -14 12 -22\" stroke=\"#4f8b43\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T23:36:48.401Z",
       "tool": "gg_set_layer",
       "args": {
         "id": "sky",
-        "svg": "<defs><linearGradient id=\"sky-grad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"600\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#a8dcf0\"/><stop offset=\"1\" stop-color=\"#eaf7fd\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"800\" height=\"600\" fill=\"url(#sky-grad)\"/><circle cx=\"700\" cy=\"95\" r=\"58\" fill=\"#ffd35c\" fill-opacity=\"0.35\"/><circle cx=\"700\" cy=\"95\" r=\"40\" fill=\"#ffce45\"/>"
+        "svg": "<defs><linearGradient id=\"skyGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a9dcf3\"/><stop offset=\"1\" stop-color=\"#eaf7ff\"/></linearGradient></defs><rect width=\"800\" height=\"600\" fill=\"url(#skyGrad)\"/><circle cx=\"110\" cy=\"105\" r=\"58\" fill=\"#ffe89a\" fill-opacity=\"0.45\"/><circle cx=\"110\" cy=\"105\" r=\"44\" fill=\"#ffd76e\"/><circle cx=\"103\" cy=\"98\" r=\"20\" fill=\"#fff3c4\"/>"
       }
     },
     {
-      "t": "2026-12-29T21:42:23.400Z",
+      "t": "2026-12-29T23:36:48.404Z",
       "tool": "gg_set_layer",
       "args": {
         "id": "clouds",
-        "svg": "<use href=\"#cloud\" transform=\"translate(150 110) scale(1)\"/><use href=\"#cloud\" transform=\"translate(330 60) scale(0.7)\"/><use href=\"#cloud\" transform=\"translate(545 95) scale(0.85)\"/>"
+        "svg": "<use href=\"#cloud\" transform=\"translate(320 85) scale(1.1)\"/><use href=\"#cloud\" transform=\"translate(620 60) scale(0.85)\"/><use href=\"#cloud\" transform=\"translate(710 150) scale(0.6)\"/>"
       }
     },
     {
-      "t": "2026-12-29T21:42:23.401Z",
+      "t": "2026-12-29T23:36:48.407Z",
       "tool": "gg_set_layer",
       "args": {
-        "id": "ground",
-        "svg": "<path d=\"M 0 520 Q 400 495 800 525 L 800 600 L 0 600 Z\" fill=\"#8fbf6a\"/><ellipse cx=\"415\" cy=\"534\" rx=\"135\" ry=\"17\" fill=\"#000000\" fill-opacity=\"0.15\"/>"
+        "id": "hills",
+        "svg": "<path d=\"M 0 430 Q 200 370 420 420 Q 620 465 800 410 L 800 600 L 0 600 Z\" fill=\"#b8d99b\"/><path d=\"M 0 480 Q 250 440 480 470 Q 680 495 800 470 L 800 600 L 0 600 Z\" fill=\"#8fbf6a\"/>"
       }
     },
     {
-      "t": "2026-12-29T21:42:23.402Z",
+      "t": "2026-12-29T23:36:48.409Z",
       "tool": "gg_set_layer",
       "args": {
-        "id": "catsubject",
-        "svg": "<use href=\"#cat\" transform=\"translate(400 400) scale(1.5)\"/>"
+        "id": "back_flowers",
+        "svg": "<use href=\"#flower\" transform=\"translate(150 452) scale(0.9)\"/><use href=\"#flower_pink\" transform=\"translate(235 470) scale(0.8)\"/><use href=\"#flower\" transform=\"translate(660 455) scale(0.85)\"/><use href=\"#flower_pink\" transform=\"translate(735 490) scale(0.9)\"/><use href=\"#flower\" transform=\"translate(90 512) scale(1)\"/>"
       }
     },
     {
-      "t": "2026-12-29T21:42:23.403Z",
+      "t": "2026-12-29T23:36:48.411Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "cat",
+        "svg": "<ellipse cx=\"400\" cy=\"508\" rx=\"130\" ry=\"22\" fill=\"#3a6b2f\" fill-opacity=\"0.25\"/><path d=\"M 470 460 Q 545 455 538 398 Q 533 352 492 360\" stroke=\"#f0954a\" stroke-width=\"26\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M 541 420 L 519 424 M 543 396 L 521 394\" stroke=\"#d97f2e\" stroke-width=\"7\" stroke-linecap=\"round\"/><ellipse cx=\"400\" cy=\"420\" rx=\"82\" ry=\"88\" fill=\"#f0954a\"/><path d=\"M 335 370 Q 318 395 326 425 M 330 420 Q 310 445 320 470\" stroke=\"#d97f2e\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M 465 370 Q 482 395 474 425 M 470 420 Q 490 445 480 470\" stroke=\"#d97f2e\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"400\" cy=\"432\" rx=\"52\" ry=\"66\" fill=\"#ffefd6\"/><ellipse cx=\"365\" cy=\"492\" rx=\"26\" ry=\"14\" fill=\"#f0954a\"/><ellipse cx=\"435\" cy=\"492\" rx=\"26\" ry=\"14\" fill=\"#f0954a\"/><path d=\"M 358 486 L 358 494 M 372 486 L 372 494 M 428 486 L 428 494 M 442 486 L 442 494\" stroke=\"#d97f2e\" stroke-width=\"3\" stroke-linecap=\"round\"/><use href=\"#cat_head\" transform=\"translate(400 305)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T23:36:48.414Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "foreground",
+        "svg": "<path d=\"M 0 555 Q 200 535 420 552 Q 640 568 800 545 L 800 600 L 0 600 Z\" fill=\"#7cae5a\"/><use href=\"#grass_tuft\" transform=\"translate(120 592) scale(1.3)\"/><use href=\"#grass_tuft\" transform=\"translate(300 585) scale(1.1)\"/><use href=\"#grass_tuft\" transform=\"translate(620 590) scale(1.4)\"/><use href=\"#grass_tuft\" transform=\"translate(760 578) scale(1)\"/><use href=\"#flower_pink\" transform=\"translate(180 560) scale(1.3)\"/><use href=\"#flower\" transform=\"translate(690 572) scale(1.4)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T23:36:48.417Z",
       "tool": "gg_set_layer",
       "args": {
         "id": "details",
-        "svg": "<path d=\"M 120 560 L 126 540 M 132 560 L 138 542\" stroke=\"#4e8f3a\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M 660 575 L 666 555 M 672 575 L 678 557\" stroke=\"#4e8f3a\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"200\" cy=\"585\" r=\"6\" fill=\"#f2b3bf\"/><circle cx=\"200\" cy=\"585\" r=\"2.5\" fill=\"#ffce45\"/><circle cx=\"610\" cy=\"592\" r=\"6\" fill=\"#ffffff\"/><circle cx=\"610\" cy=\"592\" r=\"2.5\" fill=\"#ffce45\"/>"
+        "svg": "<use href=\"#butterfly\" transform=\"translate(235 210) rotate(-12) scale(1.1)\"/><use href=\"#butterfly\" transform=\"translate(600 250) rotate(10) scale(0.7)\"/>"
       }
     },
     {
-      "t": "2026-12-29T21:42:23.407Z",
+      "t": "2026-12-29T23:37:40.904Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "cat",
+        "svg": "<ellipse cx=\"400\" cy=\"508\" rx=\"130\" ry=\"22\" fill=\"#3a6b2f\" fill-opacity=\"0.25\"/><path d=\"M 470 460 Q 545 455 538 398 Q 533 352 492 360\" stroke=\"#f0954a\" stroke-width=\"26\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M 541 420 L 519 424 M 543 396 L 521 394\" stroke=\"#d97f2e\" stroke-width=\"7\" stroke-linecap=\"round\"/><ellipse cx=\"400\" cy=\"420\" rx=\"82\" ry=\"88\" fill=\"#f0954a\"/><path d=\"M 335 370 Q 318 395 326 425 M 330 420 Q 310 445 320 470\" stroke=\"#d97f2e\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M 465 370 Q 482 395 474 425 M 470 420 Q 490 445 480 470\" stroke=\"#d97f2e\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"400\" cy=\"432\" rx=\"52\" ry=\"66\" fill=\"#ffefd6\"/><ellipse cx=\"365\" cy=\"492\" rx=\"26\" ry=\"14\" fill=\"#f0954a\"/><ellipse cx=\"435\" cy=\"492\" rx=\"26\" ry=\"14\" fill=\"#f0954a\"/><path d=\"M 358 486 L 358 494 M 372 486 L 372 494 M 428 486 L 428 494 M 442 486 L 442 494\" stroke=\"#d97f2e\" stroke-width=\"3\" stroke-linecap=\"round\"/><use href=\"#cat_head\" transform=\"translate(400 300) scale(1.15)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-29T23:38:12.933Z",
       "tool": "gg_finish",
       "args": {
-        "title": "Cat on the hill",
-        "author": "agent",
-        "notes": "A ginger cat sitting on a grassy hill"
+        "title": "猫と草原",
+        "author": "Chat",
+        "notes": "generative-graphics canvas demo"
       }
     }
   ],
