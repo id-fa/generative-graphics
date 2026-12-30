@@ -1,0 +1,141 @@
+{
+  "format": "generative-graphics/1",
+  "title": "Cat in the Meadow",
+  "width": 800,
+  "height": 600,
+  "background": "#bfe3f5",
+  "author": "",
+  "notes": "",
+  "parts": [
+    {
+      "name": "eye",
+      "svg": "<circle cx=\"0\" cy=\"0\" r=\"9\" fill=\"#ffffff\"/><circle cx=\"0\" cy=\"0\" r=\"5.5\" fill=\"#2b2118\"/><ellipse cx=\"0\" cy=\"0\" rx=\"2.2\" ry=\"5.5\" fill=\"#0d0d0d\"/><circle cx=\"-2\" cy=\"-3\" r=\"2\" fill=\"#ffffff\"/>"
+    },
+    {
+      "name": "ear",
+      "svg": "<path d=\"M -18 -14 L 4 -42 L 24 -12 L 10 6 Q 0 0 -18 -14 Z\" fill=\"#f5a85c\"/><path d=\"M -11 -12 L 4 -32 L 16 -14 L 6 -2 Q -2 -6 -11 -12 Z\" fill=\"#ff9fb0\"/>"
+    },
+    {
+      "name": "flower",
+      "svg": "<g fill=\"#ff6b9d\"><circle cx=\"0\" cy=\"-14\" r=\"7\"/><circle cx=\"-8\" cy=\"-6\" r=\"7\"/><circle cx=\"8\" cy=\"-6\" r=\"7\"/><circle cx=\"-5\" cy=\"3\" r=\"7\"/><circle cx=\"5\" cy=\"3\" r=\"7\"/></g><circle cx=\"0\" cy=\"-5\" r=\"5\" fill=\"#ffd166\"/><path d=\"M -3 0 Q 0 18 0 36\" fill=\"none\" stroke=\"#3d8b4f\" stroke-width=\"4\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "name": "butterfly",
+      "svg": "<path d=\"M 0 0 C -18 -16 -24 -2 -10 4 C -20 6 -16 18 0 10 Z\" fill=\"#ff9f1c\"/><path d=\"M 0 0 C 18 -16 24 -2 10 4 C 20 6 16 18 0 10 Z\" fill=\"#ffd166\"/><path d=\"M -2 2 Q 0 14 -2 20\" fill=\"none\" stroke=\"#6b4a2b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 2 2 Q 0 14 2 20\" fill=\"none\" stroke=\"#6b4a2b\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "svg": "<defs><linearGradient id=\"sky-grad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a8d8ff\"/><stop offset=\"1\" stop-color=\"#e6f7ff\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"800\" height=\"600\" fill=\"url(#sky-grad)\"/><circle cx=\"680\" cy=\"110\" r=\"52\" fill=\"#ffe9a8\"/><circle cx=\"680\" cy=\"110\" r=\"70\" fill=\"#ffe9a8\" fill-opacity=\"0.25\"/><g fill=\"#ffffff\" fill-opacity=\"0.9\"><ellipse cx=\"160\" cy=\"90\" rx=\"70\" ry=\"22\"/><ellipse cx=\"210\" cy=\"82\" rx=\"55\" ry=\"18\"/><ellipse cx=\"480\" cy=\"150\" rx=\"85\" ry=\"24\"/></g>"
+    },
+    {
+      "id": "hills",
+      "svg": "<path d=\"M 0 430 Q 200 340 420 420 T 800 400 L 800 600 L 0 600 Z\" fill=\"#8fce7a\"/><path d=\"M 0 470 Q 260 410 520 470 T 800 460 L 800 600 L 0 600 Z\" fill=\"#6fb85f\"/>"
+    },
+    {
+      "id": "back_flowers",
+      "svg": "<use href=\"#flower\" transform=\"translate(120 470) scale(0.9)\"/><use href=\"#flower\" transform=\"translate(680 500) scale(1) rotate(-8)\"/><use href=\"#flower\" transform=\"translate(730 440) scale(0.7) rotate(10)\"/>"
+    },
+    {
+      "id": "cat",
+      "svg": "<ellipse cx=\"400\" cy=\"520\" rx=\"150\" ry=\"18\" fill=\"#000000\" fill-opacity=\"0.14\"/><path d=\"M 340 470 Q 335 330 400 320 Q 470 330 465 470 Q 460 510 400 512 Q 340 510 340 470 Z\" fill=\"#f5a85c\"/><path d=\"M 355 470 Q 360 420 400 415 Q 440 420 445 470 Q 430 495 400 495 Q 370 495 355 470 Z\" fill=\"#ffffff\"/><use href=\"#ear\" transform=\"translate(350 240) rotate(-12)\"/><use href=\"#ear\" transform=\"translate(450 240) rotate(12) scale(-1 1)\"/><circle cx=\"400\" cy=\"300\" r=\"78\" fill=\"#f5a85c\"/><path d=\"M 340 250 Q 360 210 390 225 Q 410 210 430 240 Q 445 270 435 320 Q 420 360 380 355 Q 340 350 340 250 Z\" fill=\"#ffffff\" fill-opacity=\"0.0\"/><ellipse cx=\"400\" cy=\"335\" rx=\"48\" ry=\"34\" fill=\"#ffffff\"/><use href=\"#eye\" transform=\"translate(368 300)\"/><use href=\"#eye\" transform=\"translate(432 300)\"/><path d=\"M 388 335 Q 400 328 412 335\" fill=\"none\" stroke=\"#2b2118\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"400\" cy=\"335\" r=\"3\" fill=\"#2b2118\"/><path d=\"M 390 342 Q 400 348 410 342\" fill=\"none\" stroke=\"#2b2118\" stroke-width=\"2\" stroke-linecap=\"round\"/><g fill=\"#f5a85c\"><path d=\"M 365 235 Q 385 225 400 235 Q 385 245 365 235 Z\"/><path d=\"M 435 235 Q 415 225 400 235 Q 415 245 435 235 Z\"/></g><g fill=\"none\" stroke=\"#d98a2b\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M 380 225 Q 385 260 380 295\"/><path d=\"M 420 225 Q 415 260 420 295\"/><path d=\"M 360 470 Q 340 420 355 380\"/><path d=\"M 440 470 Q 460 420 445 380\"/></g><g fill=\"none\" stroke=\"#2b2118\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M 330 315 L 355 320\"/><path d=\"M 330 325 L 355 322\"/><path d=\"M 470 315 L 445 320\"/><path d=\"M 470 325 L 445 322\"/></g><ellipse cx=\"368\" cy=\"505\" rx=\"28\" ry=\"12\" fill=\"#ffffff\"/><ellipse cx=\"432\" cy=\"505\" rx=\"28\" ry=\"12\" fill=\"#ffffff\"/><path d=\"M 480 500 Q 520 470 500 430 Q 490 410 470 430\" fill=\"none\" stroke=\"#f5a85c\" stroke-width=\"16\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "id": "foreground",
+      "svg": "<path d=\"M 0 530 Q 400 500 800 535 L 800 600 L 0 600 Z\" fill=\"#57a84a\"/><g stroke=\"#3d8b4f\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M 90 600 Q 85 560 75 540\"/><path d=\"M 130 600 Q 140 560 150 545\"/><path d=\"M 660 600 Q 655 565 645 545\"/><path d=\"M 700 600 Q 710 565 720 550\"/></g><use href=\"#flower\" transform=\"translate(210 530) scale(0.8)\"/><use href=\"#flower\" transform=\"translate(600 545) scale(1.1) rotate(6)\"/><use href=\"#butterfly\" transform=\"translate(590 230) scale(1.1) rotate(-6)\"/>"
+    }
+  ],
+  "history": [
+    {
+      "t": "2026-12-30T01:16:40.464Z",
+      "tool": "gg_new_canvas",
+      "args": {
+        "width": 800,
+        "height": 600,
+        "background": "#bfe3f5",
+        "title": "Cat in the Meadow"
+      }
+    },
+    {
+      "t": "2026-12-30T01:16:59.245Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "eye",
+        "svg": "<circle cx=\"0\" cy=\"0\" r=\"9\" fill=\"#ffffff\"/><circle cx=\"0\" cy=\"0\" r=\"5.5\" fill=\"#2b2118\"/><ellipse cx=\"0\" cy=\"0\" rx=\"2.2\" ry=\"5.5\" fill=\"#0d0d0d\"/><circle cx=\"-2\" cy=\"-3\" r=\"2\" fill=\"#ffffff\"/>"
+      }
+    },
+    {
+      "t": "2026-12-30T01:17:00.803Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "ear",
+        "svg": "<path d=\"M -18 -14 L 4 -42 L 24 -12 L 10 6 Q 0 0 -18 -14 Z\" fill=\"#f5a85c\"/><path d=\"M -11 -12 L 4 -32 L 16 -14 L 6 -2 Q -2 -6 -11 -12 Z\" fill=\"#ff9fb0\"/>"
+      }
+    },
+    {
+      "t": "2026-12-30T01:17:02.616Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "flower",
+        "svg": "<g fill=\"#ff6b9d\"><circle cx=\"0\" cy=\"-14\" r=\"7\"/><circle cx=\"-8\" cy=\"-6\" r=\"7\"/><circle cx=\"8\" cy=\"-6\" r=\"7\"/><circle cx=\"-5\" cy=\"3\" r=\"7\"/><circle cx=\"5\" cy=\"3\" r=\"7\"/></g><circle cx=\"0\" cy=\"-5\" r=\"5\" fill=\"#ffd166\"/><path d=\"M -3 0 Q 0 18 0 36\" fill=\"none\" stroke=\"#3d8b4f\" stroke-width=\"4\" stroke-linecap=\"round\"/>"
+      }
+    },
+    {
+      "t": "2026-12-30T01:17:03.990Z",
+      "tool": "gg_define_part",
+      "args": {
+        "name": "butterfly",
+        "svg": "<path d=\"M 0 0 C -18 -16 -24 -2 -10 4 C -20 6 -16 18 0 10 Z\" fill=\"#ff9f1c\"/><path d=\"M 0 0 C 18 -16 24 -2 10 4 C 20 6 16 18 0 10 Z\" fill=\"#ffd166\"/><path d=\"M -2 2 Q 0 14 -2 20\" fill=\"none\" stroke=\"#6b4a2b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M 2 2 Q 0 14 2 20\" fill=\"none\" stroke=\"#6b4a2b\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+      }
+    },
+    {
+      "t": "2026-12-30T01:17:21.334Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "sky",
+        "svg": "<defs><linearGradient id=\"sky-grad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a8d8ff\"/><stop offset=\"1\" stop-color=\"#e6f7ff\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"800\" height=\"600\" fill=\"url(#sky-grad)\"/><circle cx=\"680\" cy=\"110\" r=\"52\" fill=\"#ffe9a8\"/><circle cx=\"680\" cy=\"110\" r=\"70\" fill=\"#ffe9a8\" fill-opacity=\"0.25\"/><g fill=\"#ffffff\" fill-opacity=\"0.9\"><ellipse cx=\"160\" cy=\"90\" rx=\"70\" ry=\"22\"/><ellipse cx=\"210\" cy=\"82\" rx=\"55\" ry=\"18\"/><ellipse cx=\"480\" cy=\"150\" rx=\"85\" ry=\"24\"/></g>"
+      }
+    },
+    {
+      "t": "2026-12-30T01:17:23.146Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "hills",
+        "svg": "<path d=\"M 0 430 Q 200 340 420 420 T 800 400 L 800 600 L 0 600 Z\" fill=\"#8fce7a\"/><path d=\"M 0 470 Q 260 410 520 470 T 800 460 L 800 600 L 0 600 Z\" fill=\"#6fb85f\"/>"
+      }
+    },
+    {
+      "t": "2026-12-30T01:17:29.527Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "back_flowers",
+        "svg": "<use href=\"#flower\" transform=\"translate(120 470) scale(0.9)\"/><use href=\"#flower\" transform=\"translate(680 500) scale(1) rotate(-8)\"/><use href=\"#flower\" transform=\"translate(730 440) scale(0.7) rotate(10)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-30T01:18:18.031Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "cat",
+        "svg": "<ellipse cx=\"400\" cy=\"520\" rx=\"150\" ry=\"18\" fill=\"#000000\" fill-opacity=\"0.14\"/><path d=\"M 340 470 Q 335 330 400 320 Q 470 330 465 470 Q 460 510 400 512 Q 340 510 340 470 Z\" fill=\"#f5a85c\"/><path d=\"M 355 470 Q 360 420 400 415 Q 440 420 445 470 Q 430 495 400 495 Q 370 495 355 470 Z\" fill=\"#ffffff\"/><use href=\"#ear\" transform=\"translate(350 240) rotate(-12)\"/><use href=\"#ear\" transform=\"translate(450 240) rotate(12) scale(-1 1)\"/><circle cx=\"400\" cy=\"300\" r=\"78\" fill=\"#f5a85c\"/><path d=\"M 340 250 Q 360 210 390 225 Q 410 210 430 240 Q 445 270 435 320 Q 420 360 380 355 Q 340 350 340 250 Z\" fill=\"#ffffff\" fill-opacity=\"0.0\"/><ellipse cx=\"400\" cy=\"335\" rx=\"48\" ry=\"34\" fill=\"#ffffff\"/><use href=\"#eye\" transform=\"translate(368 300)\"/><use href=\"#eye\" transform=\"translate(432 300)\"/><path d=\"M 388 335 Q 400 328 412 335\" fill=\"none\" stroke=\"#2b2118\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"400\" cy=\"335\" r=\"3\" fill=\"#2b2118\"/><path d=\"M 390 342 Q 400 348 410 342\" fill=\"none\" stroke=\"#2b2118\" stroke-width=\"2\" stroke-linecap=\"round\"/><g fill=\"#f5a85c\"><path d=\"M 365 235 Q 385 225 400 235 Q 385 245 365 235 Z\"/><path d=\"M 435 235 Q 415 225 400 235 Q 415 245 435 235 Z\"/></g><g fill=\"none\" stroke=\"#d98a2b\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M 380 225 Q 385 260 380 295\"/><path d=\"M 420 225 Q 415 260 420 295\"/><path d=\"M 360 470 Q 340 420 355 380\"/><path d=\"M 440 470 Q 460 420 445 380\"/></g><g fill=\"none\" stroke=\"#2b2118\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M 330 315 L 355 320\"/><path d=\"M 330 325 L 355 322\"/><path d=\"M 470 315 L 445 320\"/><path d=\"M 470 325 L 445 322\"/></g><ellipse cx=\"368\" cy=\"505\" rx=\"28\" ry=\"12\" fill=\"#ffffff\"/><ellipse cx=\"432\" cy=\"505\" rx=\"28\" ry=\"12\" fill=\"#ffffff\"/><path d=\"M 480 500 Q 520 470 500 430 Q 490 410 470 430\" fill=\"none\" stroke=\"#f5a85c\" stroke-width=\"16\" stroke-linecap=\"round\"/>"
+      }
+    },
+    {
+      "t": "2026-12-30T01:18:26.330Z",
+      "tool": "gg_set_layer",
+      "args": {
+        "id": "foreground",
+        "svg": "<path d=\"M 0 530 Q 400 500 800 535 L 800 600 L 0 600 Z\" fill=\"#57a84a\"/><g stroke=\"#3d8b4f\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M 90 600 Q 85 560 75 540\"/><path d=\"M 130 600 Q 140 560 150 545\"/><path d=\"M 660 600 Q 655 565 645 545\"/><path d=\"M 700 600 Q 710 565 720 550\"/></g><use href=\"#flower\" transform=\"translate(210 530) scale(0.8)\"/><use href=\"#flower\" transform=\"translate(600 545) scale(1.1) rotate(6)\"/><use href=\"#butterfly\" transform=\"translate(590 230) scale(1.1) rotate(-6)\"/>"
+      }
+    },
+    {
+      "t": "2026-12-30T01:18:47.933Z",
+      "tool": "gg_finish",
+      "args": {
+        "summary": "Orange tabby cat sitting in a meadow, with flowers, hills, sky and a butterfly."
+      }
+    }
+  ],
+  "historyTruncated": false
+}

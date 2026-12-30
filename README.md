@@ -21,7 +21,7 @@ Webアクセスのみ可能な場合(Playwrightなど)は下記手順でも利�
 2. スキル使用を指示したプロンプトを渡す
 
 ```
-@generative-graphics https://id-fa.github.io/generative-graphics/ を開き、ページ上のツール（WebMCP が無ければ window.gg.call）で猫のイラストを描いてください。
+@generative-graphics ブラウザで https://id-fa.github.io/generative-graphics/ を開き、ページ上のツール（WebMCP が無ければ window.gg.call）で猫のイラストを描いてください。
 描き終えたら gg_finish を呼び、gg_get_scene {include_svg: true, include_json: true} の戻り値から、json フィールドだけを cat.json に、svg フィールドを cat.svg に保存してください。
 jsonが途中で切れる場合は、ページ上のダウンロードボタンをクリックすると、ブラウザが完全なファイルをダウンロードフォルダに保存します：JSONの場合は `document.querySelector(「#dl-json」).click()`  SVGは `#dl-svg`
 ```
@@ -53,7 +53,8 @@ skill.md および skills/generative-graphics/SKILL.md内に書かれているUR
 |![マウンドの背中](sample/Behind-the-mound.svg)|Claude Fable 5.2|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2FBehind-the-mound.json)|
 |![Wheel to Wheel — 夕暮れの最終コーナー](sample/Wheel-to-Wheel.svg)|Claude Fable 5.2|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2FWheel-to-Wheel.json)|
 |![Cat in the hill](sample/qwen4-Cat-on-the-hill.svg)|Qwen4-35B-A3B UD-IQ2_XXS (unsloth desktop)|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fqwen4-Cat-on-the-hill.json)|
-|![Cat](sample/muse-cat.svg)|Muse Glimmer 1.5 CHiPS-UD-IQ4_XS (strata)|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fmuse-cat.json)|
+|![Cat](sample/muse-cat.svg)|Muse-Glimmer-1.5-30B-CHiPS-Abliterated-GGUF UD-IQ4_XS (strata)|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fmuse-cat.json)|
+|![Cat-in-the-Meadow](sample/muse-Cat-in-the-Meadow.svg)|Muse-Glimmer-1.5-30B-CHiPS-Abliterated-V2-GGUF UD-IQ2_XXS (unsloth desktop)|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fmuse-Cat-in-the-Meadow.json)|
 
 ## 関連
 
