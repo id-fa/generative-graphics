@@ -56,6 +56,7 @@ skill.md および skills/generative-graphics/SKILL.md内に書かれているUR
 |![Cat](sample/muse-cat.svg)|Muse-Glimmer-1.5-30B-CHiPS-Abliterated-GGUF UD-IQ4_XS (strata)|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fmuse-cat.json)|
 |![Cat-in-the-Meadow](sample/muse-Cat-in-the-Meadow.svg)|Muse-Glimmer-1.5-30B-CHiPS-Abliterated-V2-GGUF UD-IQ2_XXS (unsloth desktop)|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fmuse-Cat-in-the-Meadow.json)|
 |![Anime Girl Portrait](sample/bonsai-Anime-Girl-Portrait.svg)|Ternary-Bonsai-2.5-27B-GGUF Q2_0 (unsloth desktop)|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2Fbonsai-Anime-Girl-Portrait.json)|
+|![Moonlit Sorceress](sample/Moonlit-Sorceress.svg)|Claude Fable 5.2|[view data](https://id-fa.github.io/generative-graphics/?url=sample%2FMoonlit-Sorceress.json)|
 
 ## 関連
 
